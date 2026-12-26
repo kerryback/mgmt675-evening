@@ -6,12 +6,13 @@ format:
     toc: false
     include-in-header:
       text: |
-        <style>@media print { h2, h3, p:has(+ ol), p:has(+ ul) { break-after: avoid; } }</style>
-  pdf:
-    geometry:
-      - margin=1in
-    fontsize: 11pt
-    colorlinks: true
+        <style>@media print { h2, h3, p:has(+ ol), p:has(+ ul) { break-after: avoid; } .quarto-other-links { display: none; } }</style>
+    other-links:
+      - text: PDF
+        href: syllabus.pdf
+        icon: file-pdf
+language:
+  other-links-title: "Other Formats"
 ---
 
 ![](RiceBusiness-transparent-logo-sm.png){width=40% fig-align="center"}

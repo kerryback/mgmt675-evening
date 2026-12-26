@@ -2,6 +2,8 @@ project:
   type: website
   output-dir: docs
   render:
+    - syllabus.qmd
+    - slides/1_intro.qmd
     - slides/week1.qmd
     - slides/week2.qmd
     - slides/week3.qmd
@@ -12,6 +14,8 @@ project:
     - CNAME
     - index.html
     - install.html
+    # Printed from the rendered HTML with headless Chrome, not rendered by Quarto.
+    - /syllabus.pdf
     - .nojekyll
     - pdfs/*.pdf
     - files/*.xlsx

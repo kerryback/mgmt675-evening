@@ -6,90 +6,153 @@
 <title>MGMT 675</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#129302;</text></svg>">
 <style>
-/* A static resource rather than a rendered .qmd, so it carries its own styling.
-   The design is the elegant-pdf course-outline flyer (files/outline/doc.html)
-   reflowed for the browser: same navy/gold palette, same Georgia display, the
-   same gold-tipped rule and week chips, but fluid width and a dark variant. */
-:root {
-  --navy:  #00205B;   /* primary -- display, chips */
-  --gold:  #b8912f;   /* accent -- eyebrow, rule tip */
-  --ink:   #1a1a1a;
-  --gray:  #444444;
-  --mut:   #6b6b6b;
-  --line:  #e4e4e4;
-  --bg:    #ffffff;
-  --chip-ink: #ffffff;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans:  "Helvetica Neue", Arial, sans-serif;
-}
+/* This page is a static resource rather than a rendered .qmd, so it carries its
+   own styling and its own nav -- Quarto's navbar is not injected here. */
+:root { --navy:#00205B; --gold:#b8912f; --ink:#1a1a1a; --gray:#444; --line:#e4e4e4;
+        --bg:#fff; --bar:#2c3e50; --barink:#e6e9ed; }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --navy: #8fb3ff; --gold: #d8b25a; --ink: #e8eaed; --gray: #c2c8d0;
-    --mut: #9aa3ae; --line: #2b3038; --bg: #12161c; --chip-ink: #0d1117;
-  }
+  :root { --navy:#8fb3ff; --gold:#d8b25a; --ink:#e8eaed; --gray:#aab4c0; --line:#2b3038;
+          --bg:#12161c; --bar:#1c2530; --barink:#e6e9ed; }
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: var(--sans); color: var(--ink); background: var(--bg);
-       -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink);
+       font-family: "Helvetica Neue", Arial, sans-serif; }
 
-.sheet { max-width: 920px; margin: 0 auto; padding: 56px 32px 40px; }
+.topbar { display: flex; align-items: center; gap: 24px; padding: 0 20px; height: 52px;
+          background: var(--bar); color: var(--barink); }
+.topbar .brand { font-size: 17px; font-weight: 500; }
+.topbar nav { margin-left: auto; display: flex; gap: 20px; }
+.topbar nav a { color: var(--barink); text-decoration: none; font-size: 15px; opacity: .85; }
+.topbar nav a:hover { opacity: 1; text-decoration: underline; }
 
-.eyebrow { text-align: center; font-size: 17px; letter-spacing: 4.5px;
-  text-transform: uppercase; color: var(--navy); font-weight: 700; margin-bottom: 14px; }
-.display { font-family: var(--serif); text-align: center; color: var(--navy);
-  font-weight: 700; line-height: 1.1; font-size: 49px; margin-bottom: 22px; }
-.subline { text-align: center; font-size: 19px; color: var(--mut); }
-.subline b { color: var(--ink); }
-
-.lead { color: var(--gray); line-height: 1.55; font-size: 17px;
-  max-width: 780px; margin: 26px auto 0; }
-
-/* gold-tipped rule: navy bar with a gold end cap */
-.rule { height: 3px; border-radius: 2px; margin: 26px 0 30px;
+.flyer { margin: 8px 0 24px; }
+.flyer .sheet { width: 100%; max-width: 900px; margin: 0 auto; padding: 24px 16px 8px; }
+.flyer .eyebrow { text-align: center; font-size: 17px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--navy); font-weight: 700; margin-bottom: 12px; }
+.flyer .display { text-align: center; font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px; line-height: 1.1; color: var(--navy); font-weight: 700; margin-bottom: 22px; }
+.flyer .meta-inline { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 18px; }
+.flyer .meta-inline span { font-size: 18px; color: var(--gray); }
+.flyer .meta-inline .dot { color: var(--gold); font-weight: 700; }
+.flyer .subline { text-align: center; font-size: 18px; color: var(--gray); margin-top: 6px; }
+.flyer .subline b { color: var(--ink); }
+.flyer .rule { height: 3px; border-radius: 2px; margin: 26px 0 22px;
   background: linear-gradient(90deg, var(--navy) 0 62%, var(--gold) 62% 100%); }
+.flyer .section-head { display: flex; align-items: baseline; justify-content: space-between;
+  margin: 20px 0 10px; }
+.flyer .section-head .label, .flyer .section-head .dates { font-size: 14px; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.flyer .item { display: flex; gap: 16px; align-items: flex-start; padding: 8px 0; }
+/* Each chip links to that session's deck; for now they all lead to the
+   Under Construction page. */
+.flyer .chip { flex: 0 0 150px; background: var(--navy); color: #fff; font-size: 14px;
+  font-weight: 700; letter-spacing: 1px; text-align: center; padding: 7px 0; border-radius: 6px;
+  text-decoration: none; display: block; transition: background 0.15s; }
+.flyer a.chip:hover, .flyer a.chip:focus { background: #003087; color: #fff; text-decoration: none; }
+.flyer a.chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.flyer .chip .chip-time { display: block; font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.5px; opacity: 0.85; margin-top: 2px; }
+.flyer .item-title { font-size: 19px; font-weight: 700; color: var(--navy); }
+.flyer .item-desc { font-size: 15.5px; color: var(--gray); line-height: 1.4; margin-top: 2px; }
+.flyer .tbd { color: var(--gray); font-weight: 400; font-style: italic; }
+.flyer .topics { margin-top: 3px; display: flex; flex-direction: column; gap: 3px; }
+.flyer .topics span { font-size: 15px; color: var(--gray); line-height: 1.35; }
+.flyer .topics b { color: var(--navy); font-weight: 700; margin-right: 6px; }
+/* Fri and Sun have one session, so their half-day label is hidden rather than
+   removed -- otherwise those chips come out a line shorter than the others.
+   Same trick pads every row to the same number of topic lines. */
+.flyer .phantom { visibility: hidden; }
+.flyer .sheet-foot { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.flyer .sheet-foot a { text-decoration: none; color: var(--navy); font-weight: 700; font-size: 17px; }
+.flyer .sheet-foot a:hover { text-decoration: underline; }
 
-.item { display: flex; gap: 18px; align-items: flex-start; padding: 9px 0; }
-.chip { flex: 0 0 112px; background: var(--navy); color: var(--chip-ink);
-  font-size: 15px; font-weight: 700; letter-spacing: 1px; text-align: center;
-  padding: 7px 0; border-radius: 6px; }
-.item-title { font-size: 18px; font-weight: 600; color: var(--navy); line-height: 1.3; margin-top: 2px; }
-.item-desc { font-size: 17px; color: var(--gray); line-height: 1.4; margin-top: 3px; }
+/* ---- Schedule table ---------------------------------------------------- */
+.flyer table.schedule { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.flyer table.schedule th { text-align: left; font-size: 13px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); font-weight: 700;
+  padding: 0 10px 8px 0; border-bottom: 2px solid var(--line); }
+.flyer table.schedule th.slides-col, .flyer table.schedule td.slides-col { text-align: right; padding-right: 0; }
+.flyer table.schedule td { padding: 11px 10px 11px 0; border-bottom: 1px solid var(--line);
+  font-size: 16px; color: var(--gray); vertical-align: top; }
+.flyer table.schedule td.num { color: var(--navy); font-weight: 700; width: 28px; }
+.flyer table.schedule td.when { color: var(--ink); width: 190px; }
+.flyer table.schedule td.when .part-name { display: block; font-size: 13.5px; color: var(--gray);
+  font-weight: 400; line-height: 1.3; margin-top: 2px; }
+.flyer table.schedule td.slides-col { white-space: nowrap; width: 90px; }
+.flyer table.schedule a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.flyer table.schedule a:hover { text-decoration: underline; }
 
-.sheet-foot { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 8px; }
-.sheet-foot .note { font-size: 16px; color: var(--mut); }
-.sheet-foot a { color: var(--navy); font-weight: 700; text-decoration: none; }
-.sheet-foot a:hover { text-decoration: underline; }
+/* "Slides" links straight to the HTML deck, and hovering it offers the choice
+   of HTML or PDF. Touch devices have no hover, so a tap just follows the link
+   to the HTML deck, which is the sensible default. */
+.flyer .has-menu { position: relative; display: inline-block; }
+/* No overflow:hidden here -- it would clip the ::before bridge below, which is
+   what lets the pointer cross the gap. Hiding is delayed so a brief slip off
+   the menu does not close it before it can be clicked. */
+.flyer .has-menu .submenu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 20;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.12s 0.4s, visibility 0s 0.52s;
+}
+/* Spans the gap, with slack either side for an imprecise pointer. */
+.flyer .has-menu .submenu::before {
+  content: ""; position: absolute; top: -10px; left: -12px;
+  width: calc(100% + 24px); height: 10px;
+}
+.flyer .has-menu:hover .submenu, .flyer .has-menu:focus-within .submenu {
+  opacity: 1; visibility: visible; transition: opacity 0.12s 0s, visibility 0s 0s;
+}
+.flyer .has-menu .submenu a { display: block; padding: 6px 18px; font-size: 14px; text-align: center; }
+.flyer .has-menu .submenu a + a { border-top: 1px solid var(--line); }
+.flyer .has-menu .submenu a:hover, .flyer .has-menu .submenu a:focus { text-decoration: underline; }
+/* Nothing posted for that session yet. */
+.flyer table.schedule a.pending { color: var(--gray); font-weight: 600; }
 
-@media (max-width: 640px) {
-  .sheet { padding: 40px 20px 32px; }
-  .display { font-size: 34px; }
-  .eyebrow { font-size: 14px; letter-spacing: 3px; }
-  .item { gap: 14px; }
-  .chip { flex-basis: 92px; font-size: 13px; }
-  .item-desc { font-size: 16px; }
+.flyer .downloads { margin-top: 12px; font-size: 15px; color: var(--gray); }
+.flyer .downloads a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.flyer .downloads a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .flyer .display { font-size: 33px; }
+  .flyer .chip { flex-basis: 116px; font-size: 12px; }
+  .flyer .chip .chip-time { font-size: 10.5px; letter-spacing: 0; }
+  .flyer .item-title { font-size: 17px; }
 }
 </style>
 </head>
 <body>
-  <div class="sheet">
-    <div class="eyebrow">Rice Business &nbsp;&middot;&nbsp; Spring 2027</div>
-    <h1 class="display">Agentic AI:<br>Personal and Enterprise</h1>
-    <div class="subline"><b>Kerry Back</b></div>
+  <header class="topbar">
+    <span class="brand">MGMT 675</span>
+    <nav>
+      <a href="syllabus.html">Syllabus</a>
+    </nav>
+  </header>
 
-    <div class="rule"></div>
+  <div class="flyer">
+    <div class="sheet">
+      <div class="eyebrow">Rice Business &nbsp;&middot;&nbsp; Spring 2027</div>
+      <h1 class="display">MGMT 675</h1>
+      <div class="meta-inline">
+        <span>Agentic AI: Personal and Enterprise</span>
+      </div>
+      <div class="subline">led by <b>Kerry Back</b></div>
+      <div class="rule"></div>
 
-    <div class="item"><div class="chip">WEEK 1</div><div><div class="item-title">AI fundamentals</div><div class="item-desc">Agents &nbsp;&middot;&nbsp; sandboxing &nbsp;&middot;&nbsp; MCP connectors &nbsp;&middot;&nbsp; system prompts &nbsp;&middot;&nbsp; skills &nbsp;&middot;&nbsp; plugins</div></div></div>
-    <div class="item"><div class="chip">WEEK 2</div><div><div class="item-title">AI reliability</div><div class="item-desc">How LLMs work &nbsp;&middot;&nbsp; why they are good at coding and fail at judgment &nbsp;&middot;&nbsp; effective prompting &nbsp;&middot;&nbsp; verifying AI output</div></div></div>
-    <div class="item"><div class="chip">WEEK 3</div><div><div class="item-title">AI outputs</div><div class="item-desc">Office docs &nbsp;&middot;&nbsp; HTML and Markdown &nbsp;&middot;&nbsp; vibe coding software to automate workflows</div></div></div>
-    <div class="item"><div class="chip">WEEK 4</div><div><div class="item-title">Customizing AI</div><div class="item-desc">AI skills to customize generic agents &nbsp;&middot;&nbsp; creating custom agents &nbsp;&middot;&nbsp; AI wrapper businesses &nbsp;&middot;&nbsp; AI security issues</div></div></div>
-    <div class="item"><div class="chip">WEEK 5</div><div><div class="item-title">Applications and sharing</div><div class="item-desc">Personal assistants &nbsp;&middot;&nbsp; data retrieval and analysis &nbsp;&middot;&nbsp; deploying software &nbsp;&middot;&nbsp; sharing plugins in a marketplace</div></div></div>
-    <div class="item"><div class="chip">WEEK 6</div><div><div class="item-title">Additional topics</div><div class="item-desc">Open-weight models &nbsp;&middot;&nbsp; running models locally &nbsp;&middot;&nbsp; retrieval-augmented generation &nbsp;&middot;&nbsp; adding voice to your agent</div></div></div>
+      <table class="schedule">
+        <tr><td class="when">Part 1<br><span class="part-name">Introduction</span></td><td>How AI works &middot; agents and harnesses &middot; claude.ai &middot; Claude Desktop &middot; Claude and Code tabs</td><td class="slides-col"><span class="has-menu"><a href="slides/1_intro.html" target="_blank" rel="noopener">Slides</a><span class="submenu"><a href="slides/1_intro.html" target="_blank" rel="noopener">HTML</a><a href="pdfs/1_intro.pdf" target="_blank" rel="noopener">PDF</a></span></span></td></tr>
+      </table>
 
-    <div class="sheet-foot">
-      <span class="note">MGMT 675 &nbsp;&middot;&nbsp; Jones Graduate School of Business, Rice University</span>
-      <a href="mailto:kerry.e.back@rice.edu">kerry.e.back@rice.edu</a>
+      <p class="downloads">Part 1 data:
+        <a href="files/northwind.zip" download="northwind.zip">northwind.zip</a>
+      </p>
+
+      <div class="sheet-foot">
+        <a href="syllabus.html">Syllabus &rarr;</a>
+        <a href="mailto:kerry.e.back@rice.edu">kerry.e.back@rice.edu</a>
+      </div>
     </div>
   </div>
 </body>

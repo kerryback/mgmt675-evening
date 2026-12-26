@@ -1,0 +1,14 @@
+/*-- scss:rules --*/
+
+// Layered on top of mint.scss by every week deck (theme: [mint.scss, title.scss]).
+//
+// The title slide's text sits in the left half of the canvas, about 534px wide.
+// Titles are "n. Topic". The size is set so that the longest one,
+// "2. Working Efficiently with AI", fits on one line: at 1em it is about 690px
+// wide, and 0.75em brings it to about 520px. The size is the same in every
+// deck. nowrap keeps every title on one line; lower the size here if a longer
+// title ever reaches the charcoal panel.
+.reveal .slides > section#title-slide h1.title {
+  font-size: 0.75em;
+  white-space: nowrap;
+}

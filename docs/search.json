@@ -490,6 +490,160 @@
     "text": "Upcoming\n\n\nWeek 3: Customizing AI\n\nCreating custom skills\nSharing as plugins\n\n\n\nThe course ahead\n\nWeek 4: AI-enabled software\nWeek 5: Retrieval and fine-tuning\nWeek 6: Local models and privacy"
   },
   {
+    "objectID": "slides/1_intro.html#what-you-need-to-know-about-ai",
+    "href": "slides/1_intro.html#what-you-need-to-know-about-ai",
+    "title": "1. Introduction",
+    "section": "What you need to know about AI",
+    "text": "What you need to know about AI\n\n\nIt can build anything you can imagine (and more)\nIt is a great brainstorming partner\nYou can’t trust it for making decisions\nIt comes with security risks"
+  },
+  {
+    "objectID": "slides/1_intro.html#how-does-ai-work",
+    "href": "slides/1_intro.html#how-does-ai-work",
+    "title": "1. Introduction",
+    "section": "How does AI work?",
+    "text": "How does AI work?\n\nAn LLM (large language model) reads text and predicts the next token and then the next token, etc., until it predicts &lt;stop turn&gt;\nA token is a word or a part of a word or a punctuation mark or a special marker (like &lt;stop turn&gt;). The set of possible tokens is the model’s vocabulary and is pre-defined by the model builder (Anthropic, etc.)\nImage generation is different but is also sequential predictions\nExcept for images, everything AI does comes from the tokens it predicts"
+  },
+  {
+    "objectID": "slides/1_intro.html#what-is-an-agent",
+    "href": "slides/1_intro.html#what-is-an-agent",
+    "title": "1. Introduction",
+    "section": "What is an agent?",
+    "text": "What is an agent?\n\nAn agent is software that takes actions at the discretion of an LLM\nIt consists of a harness + LLM\nThe harness has tools and describes them to the LLM\nThe LLM can say &lt;use tool X with these inputs ...&gt;\nThe harness uses the tool and sends the result back to the LLM\nThe LLM reads the results and can tell the harness to use the tool again or use a different tool or reply to the user (stop turn)"
+  },
+  {
+    "objectID": "slides/1_intro.html#types-of-tools",
+    "href": "slides/1_intro.html#types-of-tools",
+    "title": "1. Introduction",
+    "section": "Types of tools",
+    "text": "Types of tools\n\n\nFiles\nRead, write and edit files in a folder\n\n\nCode\nRun shell commands and Python scripts\n\n\nWeb\nSearch the web and fetch pages\n\n\nConnectors\nEmail, calendar, cloud drives and databases, through MCP (model context protocol)\n\n\nComputer use\nClick, type and take screenshots in a browser or on the desktop\n\n\nSubagents\nStart another agent and read its report"
+  },
+  {
+    "objectID": "slides/1_intro.html#other-elements-of-a-harness",
+    "href": "slides/1_intro.html#other-elements-of-a-harness",
+    "title": "1. Introduction",
+    "section": "Other elements of a harness",
+    "text": "Other elements of a harness\n\n\nAt the start of each conversation\nSystem promptInstructions from the builder of the harness\nStanding instructionsYour own instructions, for all your work or for one project\nMemory readInjects past memory notes into each conversation\nSkill readInjects brief descriptions of every skill, with instructions to read the full skill when needed\n\n\nDuring the conversation\nMessage listKeeps conversation history and sends to LLM with each new prompt\nCompactionSummarizes older messages when the message list gets too long\nPermission checkRuns each tool call, asks you first, or blocks it\nMemory writeInstructions for writing new memory notes"
+  },
+  {
+    "objectID": "slides/1_intro.html#schematic-of-an-agent",
+    "href": "slides/1_intro.html#schematic-of-an-agent",
+    "title": "1. Introduction",
+    "section": "Schematic of an agent",
+    "text": "Schematic of an agent\n\n  \n    \n      \n    \n    \n      \n    \n    \n      \n    \n  \n\n  \n  \n  \n  \n  \n\n  \n  \n  \n\n  \n  User\n  \n  LLM\n\n  \n  \n  Harness\n  \n  Message list\n  system prompt, your prompts,\n  replies, tool calls, tool results\n  grows with every step\n\n  \n    Prompt\n    Message list\n    Tool call\n    Final answer\n  \n  \n    + tool descriptions\n    or final answer\n  \n  If tool call\n  harness runs the tool\n  Tool result\n  added to the message list\n\n  \n    1\n    2\n    3\n    4\n    5\n  \n\n  \n  Tools (described to the LLM, run by the harness)\n  \n    Read\n    Edit\n    Bash\n    WebSearch\n    WebFetch\n    Agent\n  \n\n  Steps 2 to 4 repeat until the LLM returns a final answer."
+  },
+  {
+    "objectID": "slides/1_intro.html#signing-in",
+    "href": "slides/1_intro.html#signing-in",
+    "title": "1. Introduction",
+    "section": "Signing in",
+    "text": "Signing in\n\nGo to claude.ai in a browser, or download Claude Desktop from claude.com/download.\nWhen either first starts, it asks you to sign in. Enter netid@rice.edu.\nAfter you enter your Rice email address, a “Continue with SSO” button will appear. Click it.\n\n\nIf you already have a Claude account under netid@rice.edu, SSO sign-in still works. After signing in, a dropdown menu at the bottom left of the sidebar lets you choose between that account and the William Marsh Rice enterprise account."
+  },
+  {
+    "objectID": "slides/1_intro.html#the-claude.ai-window",
+    "href": "slides/1_intro.html#the-claude.ai-window",
+    "title": "1. Introduction",
+    "section": "The claude.ai window",
+    "text": "The claude.ai window"
+  },
+  {
+    "objectID": "slides/1_intro.html#in-the-claude.ai-window",
+    "href": "slides/1_intro.html#in-the-claude.ai-window",
+    "title": "1. Introduction",
+    "section": "In the claude.ai window",
+    "text": "In the claude.ai window\n\n\nSidebar\n\nClaude and Code tabs: the two icons at the top\nNew: starts a new chat\nSearch: finds past chats\nProjects: workspaces with their own files and standing instructions\nArtifacts: documents, charts and small apps that Claude made\nScheduled: tasks that Claude runs on a schedule\nPlugins: skills, and connectors to apps such as Gmail\nPinned: items kept at the top of the sidebar\nRecents: your recent chats\n\n\nChat area\n\nPrompt box: type your request here\n+: attach files, or pick a feature such as Research\nMicrophone: dictation. Your words are typed into the prompt box.\nSound-wave button: voice mode. You speak, and Claude answers out loud.\nProject: puts the chat in one of your projects\nSonnet 5.5 Medium: the model and the effort level. Click to change them.\nGhost icon: an incognito chat. It is not saved to your history or to Claude’s memory."
+  },
+  {
+    "objectID": "slides/1_intro.html#installing-and-signing-in",
+    "href": "slides/1_intro.html#installing-and-signing-in",
+    "title": "1. Introduction",
+    "section": "Installing and signing in",
+    "text": "Installing and signing in\n\nGo to claude.com/download.\nDownload the app for macOS or Windows. A Linux version is in beta.\nOpen the downloaded file and follow its steps.\nStart Claude. It asks you to sign in. Enter netid@rice.edu.\nA “Continue with SSO” button will appear. Click it."
+  },
+  {
+    "objectID": "slides/1_intro.html#the-claude-desktop-window",
+    "href": "slides/1_intro.html#the-claude-desktop-window",
+    "title": "1. Introduction",
+    "section": "The Claude Desktop window",
+    "text": "The Claude Desktop window"
+  },
+  {
+    "objectID": "slides/1_intro.html#whats-added-in-claude-desktop",
+    "href": "slides/1_intro.html#whats-added-in-claude-desktop",
+    "title": "1. Introduction",
+    "section": "What’s added in Claude Desktop",
+    "text": "What’s added in Claude Desktop\n\n\nProject becomes Project or folder\n\nThe selector under the prompt box now says Project or folder\nClick it, click Add folder, and pick a folder on your computer\nClaude reaches only the folders you add, and only while Claude Desktop is open\n\n\nReading and writing local files\n\nClaude reads the files in the folder. You do not upload them.\nClaude writes new files to the folder. You do not download them.\nClaude can also change and organize the files that are there\nBy default, Claude asks before it permanently deletes a file\nCode still runs on Anthropic’s computers. Claude fetches a copy of a file when a task needs it.\n\n\n\nChats, projects, artifacts, skills and connectors are synced with claude.ai."
+  },
+  {
+    "objectID": "slides/1_intro.html#example-data-merging-filtering-aggregation",
+    "href": "slides/1_intro.html#example-data-merging-filtering-aggregation",
+    "title": "1. Introduction",
+    "section": "Example: Data merging, filtering, aggregation, …",
+    "text": "Example: Data merging, filtering, aggregation, …\nFive spreadsheets from a fictitious company — customers, orders, order details, products, categories — are in northwind.zip. Unzip it and add the folder in the Claude tab.\nPrompts\n\n\nWhich countries generated the most revenue? Compute revenue as price times quantity.\nCreate a bar chart of revenue by country for the top five countries.\nCreate a Word document that reports revenue by country. Embed the chart.\n\n\n\nThe model writes code to merge orders with order details and then merge with customers, then add revenue across all order details of orders from customers, grouped by country."
+  },
+  {
+    "objectID": "slides/1_intro.html#how-to-check-it",
+    "href": "slides/1_intro.html#how-to-check-it",
+    "title": "1. Introduction",
+    "section": "How to check it?",
+    "text": "How to check it?\nTry the following prompts:\n\n\nGenerate two subagents to independently check your code.\nGenerate two subagents to independently generate the same output and check that they agree with yours.\nGenerate an html page describing the calculations step by step in a way that makes it easy for me to verify the calculations."
+  },
+  {
+    "objectID": "slides/1_intro.html#project-or-folder",
+    "href": "slides/1_intro.html#project-or-folder",
+    "title": "1. Introduction",
+    "section": "Project or folder?",
+    "text": "Project or folder?\nA project is a folder stored in the cloud, with instructions and chats attached.\n\n\n\n\n\n\n\n\n\nProject\nFolder\n\n\n\n\nStored\nIn your Claude account, in the cloud\nOn your computer\n\n\nAvailable in\nclaude.ai and Claude Desktop\nClaude Desktop only\n\n\nHolds\nFiles you upload, instructions, and its own chats\nYour files on your disk\n\n\nFiles Claude reads\nThe copies you uploaded\nThe files themselves\n\n\nFiles Claude makes\nAppear in the chat. You download them.\nAre saved in the folder"
+  },
+  {
+    "objectID": "slides/1_intro.html#limitations-of-claude-mode",
+    "href": "slides/1_intro.html#limitations-of-claude-mode",
+    "title": "1. Introduction",
+    "section": "Limitations of Claude mode",
+    "text": "Limitations of Claude mode\nTry the following in Claude mode in Claude Desktop with a folder added (the same folder as before is fine).\nPrompts\n\n\nCan you search for a file outside this folder?\nCan you install software on my computer?"
+  },
+  {
+    "objectID": "slides/1_intro.html#the-two-tabs",
+    "href": "slides/1_intro.html#the-two-tabs",
+    "title": "1. Introduction",
+    "section": "The two tabs",
+    "text": "The two tabs\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCode in claude.ai requires GitHub to be useful.\nCode tab in Claude Desktop requires either GitHub or local software (Python, etc.)."
+  },
+  {
+    "objectID": "slides/1_intro.html#claude-and-claude-code",
+    "href": "slides/1_intro.html#claude-and-claude-code",
+    "title": "1. Introduction",
+    "section": "Claude and Claude Code",
+    "text": "Claude and Claude Code\nClaude Haiku, Sonnet, Opus, and Fable are LLMs. The chat app and Claude Code are two harnesses around them.\n\n\nThe chat app, also called Claude\n\nThe Claude tab of claude.ai, Claude Desktop, and the phone app\nTools: web search, artifacts, connectors, code in a sandbox\nCode runs on Anthropic’s computers\n\n\nClaude Code\n\nThe Code tab of claude.ai, Claude Desktop, and the phone app, plus the CLI and VS Code\nTools: read and edit files in a folder, run shell commands and Python scripts\nCode runs on your computer (local) or on Anthropic’s computers (cloud - requires GitHub)"
+  },
+  {
+    "objectID": "slides/1_intro.html#smart-local-search",
+    "href": "slides/1_intro.html#smart-local-search",
+    "title": "1. Introduction",
+    "section": "Smart local search",
+    "text": "Smart local search\nIn Code mode in Claude Desktop, you can ask Claude to search your entire hard drive, or within folders, for a file.\n\nPrompt\nFind a file that says … about …\n\n\n\nClaude first runs a keyword search, using several keywords it thinks may appear in the file. The search runs on your computer and does not use tokens.\nClaude then reads the files that look relevant."
+  },
+  {
+    "objectID": "slides/1_intro.html#example-of-installing-software",
+    "href": "slides/1_intro.html#example-of-installing-software",
+    "title": "1. Introduction",
+    "section": "Example of installing software",
+    "text": "Example of installing software\nIn Code mode in Claude Desktop, ask Claude to install MDHero (a free open-source markdown file viewer that can be useful).\n\nClaude installs it with its Bash tool. The Bash tool runs commands in a terminal (the command line) on your computer.\nMany tasks can be done at the command line: install software, run scripts, convert and rename files.\nThe command line is the reason that power users use Code mode.\nCode mode is most useful when software such as Python is installed on your computer. We will install it."
+  },
+  {
+    "objectID": "slides/1_intro.html#command-line-vs-gui",
+    "href": "slides/1_intro.html#command-line-vs-gui",
+    "title": "1. Introduction",
+    "section": "Command line vs GUI",
+    "text": "Command line vs GUI\n\n\n\n  \n  \n    C:\\&gt; copy report.txt a:\n    1 file(s) copied\n    C:\\&gt; _\n  \n\nEarly 1980s: the command line Personal computers had only a command line. You typed every command.\n\n\n\n  \n  \n  \n  \n  \n  \n  \n\n1984: the GUI Apple’s Macintosh brought the graphical user interface: point and click. Few people continued to use the command line.\n\n\n\n  \n  Copy the report to …\n  \n  \n\nNow: a prompt box AI writes and runs the commands. You do not need a GUI. You need only a prompt box.\n\n\n\nAnother approach\nAI reads images of the screen and controls the mouse and keyboard to run GUIs (for example, OpenAI’s Skydive). This is extremely inefficient."
+  },
+  {
+    "objectID": "syllabus.html",
+    "href": "syllabus.html",
+    "title": "Agentic AI: Personal and Enterprise",
+    "section": "",
+    "text": "Instructor\nKerry Back\nJ. Howard Creekmore Professor of Finance and Professor of Economics\nkerry.e.back@rice.edu\n\n\nMeeting Schedule\nMcNair 314\nW 6:15–9:30\n01/20/2027 – 02/24/2027\n\n\nCourse Description\nAn AI agent is a language model connected to tools. The model decides what to do, and the software around it carries out the action: it reads and writes files, runs code, searches the web, and works in your email, calendar, and databases. It does a piece of work and hands you the result — a spreadsheet, a report, a slide deck, or a working application.\nFour facts about agents organize the course.\n\nAn agent can build almost anything you can describe.\nAI agents are great brainstorming partners.\nYou cannot trust an agent to make decisions: they are good at writing code and poor at judgment.\nAgents bring security risks.\n\nThe course title names two applications. Personal use is your own work: analyzing data, producing documents, building software that automates a task you repeat, and running a personal assistant on your email and calendar. Enterprise use is work that other people depend on: writing a procedure down as a skill so that a colleague gets the same result you do, building an agent with a defined job, deploying software, sharing plugins across a team, and deciding which model to use and where it runs. The tools are the same in both settings.\nThe course is hands-on. You work on your own computer in every class, and the weekly assignments ask you to build something with what we covered.\n\n\nLearning Objectives\nBy the end of the course, you should be able to:\n\nDirect an agent to do real work for you — data analysis, documents, and software — and set it up with the standing instructions, skills, and connectors that fit how you work.\nExplain how a language model produces its output, predict where it will fail, and verify what an agent gives you before you rely on it.\nCustomize and build: write a skill, build a custom agent, deploy an application, and package your work so that someone else can use it.\nEvaluate an agent for use in an organization: what data it touches, what it is permitted to do, what can go wrong, and when a local or open-weight model is the right choice.\n\n\n\nTopics\nThe course covers the topics below.\n\nAI fundamentals: agents, sandboxing, MCP connectors, system prompts, skills, plugins\nAI reliability: how language models work, why they are good at coding and fail at judgment, effective prompting, verifying AI output\nAI outputs: Office documents, HTML and Markdown, vibe coding software to automate workflows\nCustomizing AI: skills that customize a generic agent, creating custom agents, AI wrapper businesses, AI security issues\nApplications and sharing: personal assistants, data retrieval and analysis, deploying software, sharing plugins in a marketplace\nAdditional topics: open-weight models, running models locally, retrieval-augmented generation, adding voice to an agent\n\n\n\nAI Tools\nRice provides each student with a Claude account. Sign in with netid@rice.edu at claude.ai or in the Claude Desktop app. We use Claude in the browser, Claude Desktop, and Claude Code.\nBring a laptop to every class. Early in the course, we install Claude Desktop and the other software we need (Python, Node.js, Git, the GitHub CLI, and LibreOffice). Claude does the installation; the instructions are at mgmt67502.kerryback.com/install.html.\n\n\nGrading\nGrades are based on individual weekly assignments. Each assignment asks you to apply the material from that week’s class. You do the work yourself and submit your own result.\n\n\nSlides and Other Materials\nSlide decks and files are posted on the course home page as we reach each topic.\n\n\nHonor Code\nThe Rice University honor code applies to all work in this course. Use of generative AI is of course permitted. The weekly assignments are individual work.\n\n\nDisability Accommodations\nAny student with a documented disability requiring accommodations in this course is encouraged to contact me outside of class. All discussions will remain confidential. Any adjustments or accommodations regarding assignments must be made in advance. Students with disabilities should also contact Disability Support Services in the Allen Center."
+  },
+  {
     "objectID": "slides/week1.html#what-you-will-learn",
     "href": "slides/week1.html#what-you-will-learn",
     "title": "Generative AI for Finance",

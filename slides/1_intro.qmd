@@ -1,0 +1,451 @@
+---
+title: '1\. Introduction'
+subtitle: "MGMT 675 - Spring 2027"
+author: "Prof Kerry Back"
+institute: "Jones Graduate School of Business"
+format:
+  revealjs:
+    theme: [mint.scss, title.scss]
+    width: 1280
+    height: 720
+    margin: 0
+    max-scale: 5
+    center: false
+    auto-stretch: false
+    slide-number: c
+    footer: "MGMT 675"
+    highlight-style: github
+    html-math-method: mathjax
+    link-external-newwindow: true
+---
+
+## What you need to know about AI
+
+::: {.steps}
+1. It can build anything you can imagine (and more)
+2. It is a great brainstorming partner
+3. You can't trust it for making decisions
+4. It comes with security risks
+:::
+
+## How does AI work?
+
+- An LLM (large language model) reads text and predicts the next token and then the next token, etc., until it predicts `<stop turn>`
+- A token is a word or a part of a word or a punctuation mark or a special marker (like `<stop turn>`).  The set of possible tokens is the model's vocabulary and is pre-defined by the model builder (Anthropic, etc.)
+- Image generation is different but is also sequential predictions
+- Except for images, everything AI does comes from the tokens it predicts
+
+## What is an agent?
+
+- An agent is software that takes actions at the discretion of an LLM
+- It consists of a harness + LLM
+- The harness has tools and describes them to the LLM
+- The LLM can say `<use tool X with these inputs ...>`
+- The harness uses the tool and sends the result back to the LLM
+- The LLM reads the results and can tell the harness to use the tool again or use a different tool or reply to the user (stop turn)
+
+## Types of tools
+
+::: {.cards .cards-6}
+::: {.card}
+[Files]{.card-title}
+
+Read, write and edit files in a folder
+:::
+
+::: {.card}
+[Code]{.card-title}
+
+Run shell commands and Python scripts
+:::
+
+::: {.card}
+[Web]{.card-title}
+
+Search the web and fetch pages
+:::
+
+::: {.card}
+[Connectors]{.card-title}
+
+Email, calendar, cloud drives and databases, through MCP (model context protocol)
+:::
+
+::: {.card}
+[Computer use]{.card-title}
+
+Click, type and take screenshots in a browser or on the desktop
+:::
+
+::: {.card}
+[Subagents]{.card-title}
+
+Start another agent and read its report
+:::
+:::
+
+## Other elements of a harness
+
+:::: {.cards .cards-2}
+::: {.card}
+[At the start of each conversation]{.card-title}
+
+[System prompt]{.accent}<br>Instructions from the builder of the harness
+
+[Standing instructions]{.accent}<br>Your own instructions, for all your work or for one project
+
+[Memory read]{.accent}<br>Injects past memory notes into each conversation
+
+[Skill read]{.accent}<br>Injects brief descriptions of every skill, with instructions to read the full skill when needed
+:::
+
+::: {.card .card-dark}
+[During the conversation]{.card-title}
+
+[Message list]{.accent}<br>Keeps conversation history and sends to LLM with each new prompt
+
+[Compaction]{.accent}<br>Summarizes older messages when the message list gets too long
+
+[Permission check]{.accent}<br>Runs each tool call, asks you first, or blocks it
+
+[Memory write]{.accent}<br>Instructions for writing new memory notes
+:::
+::::
+
+## Schematic of an agent
+
+```{=html}
+<svg viewBox="0 0 1040 570" role="img" aria-label="The agent loop with the harness as the hub: the user and the LLM each exchange messages with the harness, and the harness runs the tools."
+     style="display:block;margin:0 auto;width:900px;max-width:100%"
+     font-family="'Avenir Next LT Pro','Avenir Next','Nunito Sans',system-ui,sans-serif">
+  <defs>
+    <marker id="agb-out" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#6b6e71"/>
+    </marker>
+    <marker id="agb-back" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#36393B"/>
+    </marker>
+    <marker id="agb-tool" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="#12a88b"/>
+    </marker>
+  </defs>
+
+  <!-- user <-> harness <-> LLM -->
+  <path d="M170 150 H360" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#agb-out)"/>
+  <path d="M670 150 H860" fill="none" stroke="#6b6e71" stroke-width="3" marker-end="url(#agb-out)"/>
+  <path d="M870 210 H680" fill="none" stroke="#36393B" stroke-width="3" marker-end="url(#agb-back)"/>
+  <path d="M370 210 H180" fill="none" stroke="#36393B" stroke-width="3" marker-end="url(#agb-back)"/>
+
+  <!-- harness <-> tools -->
+  <path d="M490 280 V410" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#agb-tool)"/>
+  <path d="M550 420 V290" fill="none" stroke="#12a88b" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#agb-tool)"/>
+
+  <rect x="30" y="130" width="140" height="100" fill="#36393B"/>
+  <text x="100" y="189" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#ffffff">User</text>
+  <rect x="870" y="130" width="140" height="100" fill="#36393B"/>
+  <text x="940" y="189" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#ffffff">LLM</text>
+
+  <rect x="370" y="80" width="300" height="200" fill="#f4f3f4"/>
+  <rect x="370" y="80" width="300" height="6" fill="#3AEFCC"/>
+  <text x="520" y="124" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#36393B">Harness</text>
+  <rect x="390" y="144" width="260" height="116" fill="#ffffff"/>
+  <text x="520" y="172" text-anchor="middle" font-size="17" font-weight="700" fill="#36393B">Message list</text>
+  <text x="520" y="197" text-anchor="middle" font-size="14" fill="#36393B">system prompt, your prompts,</text>
+  <text x="520" y="216" text-anchor="middle" font-size="14" fill="#36393B">replies, tool calls, tool results</text>
+  <text x="520" y="242" text-anchor="middle" font-size="14" font-style="italic" fill="#6b6e71">grows with every step</text>
+
+  <g font-size="17" font-weight="700" fill="#36393B" text-anchor="middle">
+    <text x="265" y="118">Prompt</text>
+    <text x="765" y="100">Message list</text>
+    <text x="765" y="252">Tool call</text>
+    <text x="265" y="252">Final answer</text>
+  </g>
+  <g font-size="15" fill="#6b6e71" text-anchor="middle">
+    <text x="765" y="120">+ tool descriptions</text>
+    <text x="765" y="272">or final answer</text>
+  </g>
+  <text x="466" y="340" text-anchor="end" font-size="17" font-weight="700" fill="#36393B">If tool call</text>
+  <text x="466" y="360" text-anchor="end" font-size="15" fill="#6b6e71">harness runs the tool</text>
+  <text x="574" y="340" text-anchor="start" font-size="17" font-weight="700" fill="#36393B">Tool result</text>
+  <text x="574" y="360" text-anchor="start" font-size="15" fill="#6b6e71">added to the message list</text>
+
+  <g text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">
+    <circle cx="265" cy="150" r="17" fill="#6b6e71"/><text x="265" y="157">1</text>
+    <circle cx="765" cy="150" r="17" fill="#6b6e71"/><text x="765" y="157">2</text>
+    <circle cx="765" cy="210" r="17" fill="#36393B"/><text x="765" y="217">3</text>
+    <circle cx="490" cy="345" r="17" fill="#12a88b"/><text x="490" y="352">4</text>
+    <circle cx="265" cy="210" r="17" fill="#36393B"/><text x="265" y="217">5</text>
+  </g>
+
+  <rect x="60" y="430" width="920" height="90" fill="#36393B"/>
+  <text x="520" y="458" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="1" fill="#3AEFCC">Tools (described to the LLM, run by the harness)</text>
+  <g font-size="16" font-weight="700" fill="#36393B" text-anchor="middle" font-family="'JetBrains Mono','Fira Code',Consolas,monospace">
+    <rect x="90" y="472" width="130" height="34" fill="#f4f3f4"/><text x="155" y="495">Read</text>
+    <rect x="236" y="472" width="130" height="34" fill="#f4f3f4"/><text x="301" y="495">Edit</text>
+    <rect x="382" y="472" width="130" height="34" fill="#f4f3f4"/><text x="447" y="495">Bash</text>
+    <rect x="528" y="472" width="130" height="34" fill="#f4f3f4"/><text x="593" y="495">WebSearch</text>
+    <rect x="674" y="472" width="130" height="34" fill="#f4f3f4"/><text x="739" y="495">WebFetch</text>
+    <rect x="820" y="472" width="130" height="34" fill="#f4f3f4"/><text x="885" y="495">Agent</text>
+  </g>
+
+  <text x="520" y="553" text-anchor="middle" font-size="16" font-style="italic" fill="#6b6e71">Steps 2 to 4 repeat until the LLM returns a final answer.</text>
+</svg>
+```
+
+# claude.ai
+
+Claude in a browser.
+
+## Signing in {.title-left}
+
+1. Go to claude.ai in a browser, or download Claude Desktop from claude.com/download.
+2. When either first starts, it asks you to sign in. Enter netid@rice.edu.
+3. After you enter your Rice email address, a "Continue with SSO" button will appear. Click it.
+
+::: {.note}
+If you already have a Claude account under netid@rice.edu, SSO sign-in still works. After signing in, a dropdown menu at the bottom left of the sidebar lets you choose between that account and the William Marsh Rice enterprise account.
+:::
+
+## The claude.ai window {.no-title}
+
+![](images/claude-ai-home.png){height=600 fig-align="center"}
+
+## In the claude.ai window {.compare .smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Sidebar]{.label}
+
+- [Claude and Code tabs]{.accent}: the two icons at the top
+- [New]{.accent}: starts a new chat
+- [Search]{.accent}: finds past chats
+- [Projects]{.accent}: workspaces with their own files and standing instructions
+- [Artifacts]{.accent}: documents, charts and small apps that Claude made
+- [Scheduled]{.accent}: tasks that Claude runs on a schedule
+- [Plugins]{.accent}: skills, and connectors to apps such as Gmail
+- [Pinned]{.accent}: items kept at the top of the sidebar
+- [Recents]{.accent}: your recent chats
+:::
+
+::: {.column width="50%"}
+[Chat area]{.label}
+
+- [Prompt box]{.accent}: type your request here
+- [+]{.accent}: attach files, or pick a feature such as Research
+- [Microphone]{.accent}: dictation. Your words are typed into the prompt box.
+- [Sound-wave button]{.accent}: voice mode. You speak, and Claude answers out loud.
+- [Project]{.accent}: puts the chat in one of your projects
+- [Sonnet 5.5 Medium]{.accent}: the model and the effort level. Click to change them.
+- [Ghost icon]{.accent}: an incognito chat. It is not saved to your history or to Claude's memory.
+:::
+::::
+
+# Claude Desktop
+
+The desktop app, with access to folders on your computer.
+
+## Installing and signing in {.title-left}
+
+1. Go to claude.com/download.
+2. Download the app for macOS or Windows. A Linux version is in beta.
+3. Open the downloaded file and follow its steps.
+4. Start Claude. It asks you to sign in. Enter netid@rice.edu.
+5. A "Continue with SSO" button will appear. Click it.
+
+## The Claude Desktop window {.no-title}
+
+![](images/claude-desktop-home.png){height=565 fig-align="center"}
+
+## What's added in Claude Desktop {.compare .shrink}
+
+:::: {.columns}
+::: {.column width="50%"}
+[Project becomes Project or folder]{.label}
+
+- The selector under the prompt box now says [Project or folder]{.accent}
+- Click it, click Add folder, and pick a folder on your computer
+- Claude reaches only the folders you add, and only while Claude Desktop is open
+:::
+
+::: {.column width="50%"}
+[Reading and writing local files]{.label}
+
+- Claude reads the files in the folder. You do not upload them.
+- Claude writes new files to the folder. You do not download them.
+- Claude can also change and organize the files that are there
+- By default, Claude asks before it permanently deletes a file
+- Code still runs on Anthropic's computers. Claude fetches a copy of a file when a task needs it.
+:::
+::::
+
+::: {.note}
+Chats, projects, artifacts, skills and connectors are synced with claude.ai.
+:::
+
+## Example: Data merging, filtering, aggregation, ...
+
+Five spreadsheets from a fictitious company --- customers, orders, order details, products, categories --- are in [northwind.zip](../files/northwind.zip). Unzip it and add the folder in the Claude tab.
+
+[Prompts]{.label}
+
+::: {.steps}
+1. Which countries generated the most revenue? Compute revenue as price times quantity.
+2. Create a bar chart of revenue by country for the top five countries.
+3. Create a Word document that reports revenue by country. Embed the chart.
+:::
+
+::: {.note}
+The model writes code to merge orders with order details and then merge with customers, then add revenue across all order details of orders from customers, grouped by country.
+:::
+
+## How to check it?
+
+Try the following prompts:
+
+::: {.steps}
+1. Generate two subagents to independently check your code.
+2. Generate two subagents to independently generate the same output and check that they agree with yours.
+3. Generate an html page describing the calculations step by step in a way that makes it easy for me to verify the calculations.
+:::
+
+## Project or folder?
+
+A project is a folder stored in the cloud, with instructions and chats attached.
+
+| | Project | Folder |
+|---|---|---|
+| Stored | In your Claude account, in the cloud | On your computer |
+| Available in | claude.ai and Claude Desktop | Claude Desktop only |
+| Holds | Files you upload, instructions, and its own chats | Your files on your disk |
+| Files Claude reads | The copies you uploaded | The files themselves |
+| Files Claude makes | Appear in the chat. You download them. | Are saved in the folder |
+
+## Limitations of Claude mode
+
+Try the following in Claude mode in Claude Desktop with a folder added (the same folder as before is fine).
+
+[Prompts]{.label}
+
+::: {.steps}
+1. Can you search for a file outside this folder?
+2. Can you install software on my computer?
+:::
+
+# Claude and Code tabs
+
+The two icons at the top of the sidebar.
+
+## The two tabs
+
+:::: {.columns}
+::: {.column width="50%"}
+![](images/tab-claude.png){width=480 fig-align="center"}
+:::
+
+::: {.column width="50%"}
+![](images/tab-code.png){width=480 fig-align="center"}
+:::
+::::
+
+- Code in claude.ai requires GitHub to be useful.
+- Code tab in Claude Desktop requires either GitHub or local software (Python, etc.).
+
+## Claude and Claude Code {.compare}
+
+Claude Haiku, Sonnet, Opus, and Fable are LLMs. The chat app and Claude Code are two harnesses around them.
+
+:::: {.columns}
+::: {.column width="50%"}
+[The chat app, also called Claude]{.label}
+
+- The Claude tab of claude.ai, Claude Desktop, and the phone app
+- Tools: web search, artifacts, connectors, code in a sandbox
+- Code runs on Anthropic's computers
+:::
+
+::: {.column width="50%"}
+[Claude Code]{.label}
+
+- The Code tab of claude.ai, Claude Desktop, and the phone app, plus the CLI and VS Code
+- Tools: read and edit files in a folder, run shell commands and Python scripts
+- Code runs on your computer (local) or on Anthropic's computers (cloud - requires GitHub)
+:::
+::::
+
+## Smart local search
+
+In Code mode in Claude Desktop, you can ask Claude to search your entire hard drive, or within folders, for a file.
+
+::: {.note}
+[Prompt]{.label}
+
+Find a file that says ... about ...
+:::
+
+::: {.steps}
+1. Claude first runs a keyword search, using several keywords it thinks may appear in the file. The search runs on your computer and does not use tokens.
+2. Claude then reads the files that look relevant.
+:::
+
+## Example of installing software
+
+In Code mode in Claude Desktop, ask Claude to install MDHero (a free open-source markdown file viewer that can be useful).
+
+- Claude installs it with its Bash tool. The Bash tool runs commands in a terminal (the command line) on your computer.
+- Many tasks can be done at the command line: install software, run scripts, convert and rename files.
+- The command line is the reason that power users use Code mode.
+- Code mode is most useful when software such as Python is installed on your computer. We will install it.
+
+## Command line vs GUI
+
+:::: {.step-flow-3}
+::: {.step-card}
+```{=html}
+<svg viewBox="0 0 240 96" style="display:block;margin:0 auto 0.5em auto;width:240px;max-width:100%" role="img" aria-label="A terminal with a typed command">
+  <rect width="240" height="96" fill="#36393B"/>
+  <g font-family="'JetBrains Mono','Fira Code',Consolas,monospace" font-size="13">
+    <text x="12" y="30" fill="#3AEFCC">C:\&gt; copy report.txt a:</text>
+    <text x="12" y="52" fill="#ffffff">1 file(s) copied</text>
+    <text x="12" y="74" fill="#3AEFCC">C:\&gt; _</text>
+  </g>
+</svg>
+```
+[Early 1980s: the command line]{.step-title}
+[Personal computers had only a command line. You typed every command.]{.step-desc}
+:::
+
+::: {.step-card}
+```{=html}
+<svg viewBox="0 0 240 96" style="display:block;margin:0 auto 0.5em auto;width:240px;max-width:100%" role="img" aria-label="A window with icons and a mouse pointer">
+  <rect x="1" y="1" width="238" height="94" fill="#ffffff" stroke="#36393B" stroke-width="2"/>
+  <rect x="1" y="1" width="238" height="18" fill="#36393B"/>
+  <rect x="8" y="6" width="8" height="8" fill="#ffffff"/>
+  <rect x="28" y="34" width="36" height="36" fill="#E7E4E6"/>
+  <rect x="102" y="34" width="36" height="36" fill="#3AEFCC"/>
+  <rect x="176" y="34" width="36" height="36" fill="#E7E4E6"/>
+  <path d="M124 50 L124 78 L131 72 L136 83 L141 81 L136 70 L145 70 Z" fill="#36393B" stroke="#ffffff" stroke-width="1.5"/>
+</svg>
+```
+[1984: the GUI]{.step-title}
+[Apple's Macintosh brought the graphical user interface: point and click. Few people continued to use the command line.]{.step-desc}
+:::
+
+::: {.step-card}
+```{=html}
+<svg viewBox="0 0 240 96" style="display:block;margin:0 auto 0.5em auto;width:240px;max-width:100%" role="img" aria-label="A prompt box with a typed request">
+  <rect x="2" y="14" width="236" height="68" rx="12" fill="#ffffff" stroke="#36393B" stroke-width="2"/>
+  <text x="16" y="42" font-family="'Avenir Next LT Pro','Avenir Next','Nunito Sans',system-ui,sans-serif" font-size="14" fill="#36393B">Copy the report to …</text>
+  <circle cx="214" cy="60" r="12" fill="#3AEFCC"/>
+  <path d="M214 67 V54 M208 59 L214 53 L220 59" fill="none" stroke="#36393B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+```
+[Now: a prompt box]{.step-title}
+[AI writes and runs the commands. You do not need a GUI. You need only a prompt box.]{.step-desc}
+:::
+::::
+
+::: {.info-box}
+[Another approach]{.box-title}
+
+AI reads images of the screen and controls the mouse and keyboard to run GUIs (for example, OpenAI's Skydive). This is extremely inefficient.
+:::
