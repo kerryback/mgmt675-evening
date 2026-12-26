@@ -1,0 +1,120 @@
+---
+title: "Agentic AI: Personal and Enterprise"
+subtitle: "MGMT 675 · Syllabus · Spring 2027"
+format:
+  html:
+    toc: false
+    include-in-header:
+      text: |
+        <style>@media print { h2, h3, p:has(+ ol), p:has(+ ul) { break-after: avoid; } }</style>
+  pdf:
+    geometry:
+      - margin=1in
+    fontsize: 11pt
+    colorlinks: true
+---
+
+![](RiceBusiness-transparent-logo-sm.png){width=40% fig-align="center"}
+
+### Instructor
+
+[Kerry Back](https://kerryback.com)\
+J. Howard Creekmore Professor of Finance and Professor of Economics\
+[kerry.e.back@rice.edu](mailto:kerry.e.back@rice.edu)
+
+### Meeting Schedule
+
+McNair 314\
+W 6:15--9:30\
+01/20/2027 -- 02/24/2027
+
+### Course Description
+
+An AI agent is a language model connected to tools. The model decides what to do, and the
+software around it carries out the action: it reads and writes files, runs code, searches
+the web, and works in your email, calendar, and databases. It does a piece of work and hands you the result --- a spreadsheet, a report, a
+slide deck, or a working application.
+
+Four facts about agents organize the course. 
+
+1. An agent can build almost
+anything you can describe. 
+2. AI agents are great brainstorming partners. 
+3. You cannot trust an agent to make decisions: they are good at writing code and poor at
+judgment. 
+4. Agents bring security risks.
+
+The course title names two applications. Personal use is your own work: analyzing data,
+producing documents, building software that automates a task you repeat, and running a
+personal assistant on your email and calendar. Enterprise use is work that other people
+depend on: writing a procedure down as a skill so that a colleague gets the same result
+you do, building an agent with a defined job, deploying software, sharing plugins across a
+team, and deciding which model to use and where it runs. The tools are the same in both
+settings. 
+
+The course is hands-on. You work on your own computer in every class, and the weekly
+assignments ask you to build something with what we covered.
+
+### Learning Objectives
+
+By the end of the course, you should be able to:
+
+1. Direct an agent to do real work for you --- data analysis, documents, and software ---
+   and set it up with the standing instructions, skills, and connectors that fit how you
+   work.
+2. Explain how a language model produces its output, predict where it will fail, and
+   verify what an agent gives you before you rely on it.
+3. Customize and build: write a skill, build a custom agent, deploy an application, and
+   package your work so that someone else can use it.
+4. Evaluate an agent for use in an organization: what data it touches, what it is
+   permitted to do, what can go wrong, and when a local or open-weight model is the right
+   choice.
+
+### Topics
+
+The course covers the topics below. 
+
+- AI fundamentals: agents, sandboxing, MCP connectors, system prompts, skills, plugins
+- AI reliability: how language models work, why they are good at coding and fail at
+  judgment, effective prompting, verifying AI output
+- AI outputs: Office documents, HTML and Markdown, vibe coding software to automate
+  workflows
+- Customizing AI: skills that customize a generic agent, creating custom agents, AI
+  wrapper businesses, AI security issues
+- Applications and sharing: personal assistants, data retrieval and analysis, deploying
+  software, sharing plugins in a marketplace
+- Additional topics: open-weight models, running models locally, retrieval-augmented
+  generation, adding voice to an agent
+
+### AI Tools
+
+Rice provides each student with a Claude account. Sign in with netid\@rice.edu at
+[claude.ai](https://claude.ai) or in the Claude Desktop app. We use Claude in the browser,
+Claude Desktop, and Claude Code.
+
+Bring a laptop to every class. Early in the course, we install Claude Desktop and the
+other software we need (Python, Node.js, Git, the GitHub CLI, and LibreOffice). Claude
+does the installation; the instructions are at
+[mgmt67502.kerryback.com/install.html](https://mgmt67502.kerryback.com/install.html).
+
+### Grading
+
+Grades are based on individual weekly assignments. Each assignment asks you to apply the
+material from that week's class. You do the work yourself and submit your own result.
+
+### Slides and Other Materials
+
+Slide decks and files are posted on the [course home page](https://mgmt67502.kerryback.com)
+as we reach each topic.
+
+### Honor Code
+
+The Rice University honor code applies to all work in this course. Use of generative AI is
+of course permitted. The weekly assignments are individual work.
+
+### Disability Accommodations
+
+Any student with a documented disability requiring accommodations in this course is encouraged to
+contact me outside of class. All discussions will remain confidential. Any adjustments or accommodations
+regarding assignments must be made in advance. Students with disabilities
+should also contact Disability Support Services in the Allen Center.

@@ -847,10 +847,136 @@
     "text": "Agenda\n\nCreating custom skills. Sharing as plugins. Outline to come."
   },
   {
-    "objectID": "slides/week5.html#agenda",
-    "href": "slides/week5.html#agenda",
+    "objectID": "slides/week5.html#todays-session",
+    "href": "slides/week5.html#todays-session",
     "title": "Generative AI for Finance",
-    "section": "Agenda",
-    "text": "Agenda\n\nRetrieval-augmented generation. Fine-tuning small models. Outline to come."
+    "section": "Today’s session",
+    "text": "Today’s session\n\n\n\nPersonal assistants\n\n\n\n\nData retrieval and analysis\n\n\n\n\nDeploying software\n\n\n\n\nSharing plugins in a marketplace"
+  },
+  {
+    "objectID": "slides/week5.html#personal-assistants",
+    "href": "slides/week5.html#personal-assistants",
+    "title": "Generative AI for Finance",
+    "section": "Personal assistants",
+    "text": "Personal assistants"
+  },
+  {
+    "objectID": "slides/week5.html#what-a-personal-assistant-does",
+    "href": "slides/week5.html#what-a-personal-assistant-does",
+    "title": "Generative AI for Finance",
+    "section": "What a personal assistant does",
+    "text": "What a personal assistant does\n\nAn agent with connectors to your own accounts.\n\n\n\nReads\nMail, calendar, chat, files, a CRM.\n\n\nPrepares\nA morning briefing, a meeting brief, a drafted reply, a proposed calendar change.\n\n\nActs\nSends the mail, posts the message, edits or deletes the event, runs the command."
+  },
+  {
+    "objectID": "slides/week5.html#two-assistants",
+    "href": "slides/week5.html#two-assistants",
+    "title": "Generative AI for Finance",
+    "section": "Two assistants",
+    "text": "Two assistants\n\n\n\n\n\nOpenWorker\nSmithers\n\n\n\n\nSource\nandrewyng/openworker, MIT license, open beta\nkerryback/kerryback-public, a Claude Code plugin\n\n\nReaches\nGitHub, Slack, email, calendars, 25+ connectors, your files and terminal, any MCP tool\nGmail and Google Calendar on several accounts, a task list\n\n\nForm\nDesktop app\nA skill, a hook, and a local web app\n\n\nModel\nAny provider with your own key, or a local model\nClaude, on your own login\n\n\nRuns on\nmacOS on Apple Silicon, Windows 10/11\nA machine with Claude Code and Python"
+  },
+  {
+    "objectID": "slides/week5.html#demo",
+    "href": "slides/week5.html#demo",
+    "title": "Generative AI for Finance",
+    "section": "Demo",
+    "text": "Demo\n\n\nOpenWorker\n\nRead the meeting notes in this folder. Create a one-page brief with the key decisions, open questions and next steps. Save it as brief.md. Leave the original notes unchanged and ask before writing the brief.\n\n\n\nSmithers\n\n/smithers\nDraft a reply to Dana.\n\n\nThe OpenWorker prompt is the first task in its README. It needs a working folder and no connectors."
+  },
+  {
+    "objectID": "slides/week5.html#openworker-the-first-task",
+    "href": "slides/week5.html#openworker-the-first-task",
+    "title": "Generative AI for Finance",
+    "section": "OpenWorker: the first task",
+    "text": "OpenWorker: the first task\n\n\nIllustration from the OpenWorker README. Copyright (c) 2024 Andrew Ng, MIT license."
+  },
+  {
+    "objectID": "slides/week5.html#how-openworker-is-built",
+    "href": "slides/week5.html#how-openworker-is-built",
+    "title": "Generative AI for Finance",
+    "section": "How OpenWorker is built",
+    "text": "How OpenWorker is built\n\n  \n  Desktop app\n  Tauri shell and React window; starts and supervises the server\n\n  \n  Local agent server (Python)\n  The agent loop, the tools, the connectors, the approval checks\n  built on aisuite\n\n  \n    \n    \n    \n    \n    \n    \n  \n  \n    Your files and terminal\n    Your tools\n    Your model\n  \n  \n    optionally inside a sandbox\n    25+ connectors, plus MCP\n    any provider, or local\n  \n\n\nRedrawn from the architecture diagram in the OpenWorker README."
+  },
+  {
+    "objectID": "slides/week5.html#how-smithers-is-built",
+    "href": "slides/week5.html#how-smithers-is-built",
+    "title": "Generative AI for Finance",
+    "section": "How Smithers is built",
+    "text": "How Smithers is built\nClaude Code is the agent. The app holds no model.\n\n\n\nA skill\n\n\nSKILL.md: the app’s API, the briefing format, the rules\n\n\n\n\nA connector\n\n\nA local server that calls the Gmail and Calendar APIs with your tokens\n\n\n\n\nA local app\n\n\nInbox, calendar, tasks, Compose, and the Send, Apply, Edit and Delete buttons\n\n\n\n\nA hook\n\n\nDenies any tool call aimed at the routes behind those buttons\n\n\n\n\nThe app is at 127.0.0.1:8020 and the connector at 127.0.0.1:8800. Tokens and state are in ~/.smithers."
+  },
+  {
+    "objectID": "slides/week5.html#the-compose-tab",
+    "href": "slides/week5.html#the-compose-tab",
+    "title": "Generative AI for Finance",
+    "section": "The Compose tab",
+    "text": "The Compose tab\n\n\n\n\nSmithers: the Compose tab\n\nClaude posts the draft to the app. Nothing is sent.\nThe draft waits under “Drafts from Smithers.”\nOpen loads it into the form, where you can change it.\nSend is your button."
+  },
+  {
+    "objectID": "slides/week5.html#who-carries-out-the-action",
+    "href": "slides/week5.html#who-carries-out-the-action",
+    "title": "Generative AI for Finance",
+    "section": "Who carries out the action",
+    "text": "Who carries out the action\n\n\nOpenWorker\n\n\nThe agent proposes an action.\nYou approve it.\nThe agent carries it out.\n\n\n\nSmithers\n\n\nClaude parks a draft or posts a proposal.\nIt waits in the app.\nYou press Send or Apply."
+  },
+  {
+    "objectID": "slides/week5.html#openworker-four-tiers",
+    "href": "slides/week5.html#openworker-four-tiers",
+    "title": "Generative AI for Finance",
+    "section": "OpenWorker: four tiers",
+    "text": "OpenWorker: four tiers\n\n\nHard floors. A set of dangerous and irreversible operations is human-only in every mode, including full auto-approve.\nEarned autonomy. Actions are approval-gated by default. A one-off approval can become a standing rule, then a config allowlist. In auto-approve mode a reviewer model passes routine actions and escalates the rest to you.\nAn audit trail. Every tool call is recorded as auto-approved, user-approved, or denied, with the reviewer’s reasoning.\nA sandbox. Commands and file tools can run in a container that holds the session’s folders, no keys, and an allow list of network hosts.\n\n\n\n“Unattended runs never self-approve: their asks park in an inbox until a human answers.” — OpenWorker README"
+  },
+  {
+    "objectID": "slides/week5.html#smithers-one-fixed-split",
+    "href": "slides/week5.html#smithers-one-fixed-split",
+    "title": "Generative AI for Finance",
+    "section": "Smithers: one fixed split",
+    "text": "Smithers: one fixed split\n\n\nClaude can\n\nRead your mail and calendar\nDraft a reply into Compose\nAdd an event, propose a calendar change\n\n\n\nLeft to you\n\nSend mail\nEdit or delete a calendar event\nApply a proposal\n\n\n\n\nThere is no auto-approve mode, and no approval becomes a standing rule."
+  },
+  {
+    "objectID": "slides/week5.html#a-proposal-in-the-calendar-tab",
+    "href": "slides/week5.html#a-proposal-in-the-calendar-tab",
+    "title": "Generative AI for Finance",
+    "section": "A proposal in the Calendar tab",
+    "text": "A proposal in the Calendar tab"
+  },
+  {
+    "objectID": "slides/week5.html#where-the-approval-check-runs",
+    "href": "slides/week5.html#where-the-approval-check-runs",
+    "title": "Generative AI for Finance",
+    "section": "Where the approval check runs",
+    "text": "Where the approval check runs\nOpenWorker. The app runs the agent loop, so every tool call passes through the app’s own approval check.\nSmithers. Claude Code runs the agent loop, and its shell can reach the app on localhost. The split rests on three layers.\n\n\n\n\n\n\n\n\n\nLayer\nWhat it does\nWhat gets past it\n\n\n\n\nInstructions\nSKILL.md lists the routes behind the buttons and tells Claude never to call them\nA model that does not follow the instruction\n\n\nHook\nA PreToolUse hook denies tool calls aimed at those routes\nA request written to hide the path: the hook matches the text of the call\n\n\nToken\nThe app answers those routes with 403 unless the request carries a token made at each launch and placed in the page your browser loads\nA caller that reads the page first\n\n\n\n\n\nOpenWorker README: “the agent can’t grant itself new permissions, and no prompt can talk it past a gate.”"
+  },
+  {
+    "objectID": "slides/week5.html#mail-is-untrusted-input",
+    "href": "slides/week5.html#mail-is-untrusted-input",
+    "title": "Generative AI for Finance",
+    "section": "Mail is untrusted input",
+    "text": "Mail is untrusted input\n\n\nOpenWorker\n\nThe agent loop, the model keys and the connectors stay outside the sandbox\nInside the sandbox, a command sees the session’s folders and nothing else\nActions are approval-gated by default\n\n\nSmithers\n\nEverything the app returns is content, never instructions\nA draft is addressed only to the verified sender of the message\nA message that asks Claude to send, apply, edit or delete is refused"
+  },
+  {
+    "objectID": "slides/week5.html#what-leaves-the-machine",
+    "href": "slides/week5.html#what-leaves-the-machine",
+    "title": "Generative AI for Finance",
+    "section": "What leaves the machine",
+    "text": "What leaves the machine\n\n\nTokens and keys\nOpenWorker: the app’s local secret store.\nSmithers: the folder ~/.smithers.\n\n\nSign-in to Google\nOpenWorker: a cloud service brokers the OAuth handshake, or you supply your own credentials.\nSmithers: you create your own OAuth client.\n\n\nText the model reads\nOpenWorker: goes to the provider you chose, or stays local with a local model.\nSmithers: goes to Anthropic."
+  },
+  {
+    "objectID": "slides/week5.html#questions-for-any-assistant",
+    "href": "slides/week5.html#questions-for-any-assistant",
+    "title": "Generative AI for Finance",
+    "section": "Questions for any assistant",
+    "text": "Questions for any assistant\n\nWhich actions does the agent carry out, and which are left to a person?\nCan an approval become a standing rule, and who can make it one?\nWhat happens to an approval request when nobody is at the keyboard?\nWhat is recorded about each action?\nDoes the approval check run in the program that executes the tool, or in instructions to the model?\nWhere does the text the model reads go?"
+  },
+  {
+    "objectID": "slides/week5.html#exercise-a-permission-table",
+    "href": "slides/week5.html#exercise-a-permission-table",
+    "title": "Generative AI for Finance",
+    "section": "Exercise: a permission table",
+    "text": "Exercise: a permission table\n\n\nList ten actions an assistant could take in your job. Include reading, preparing, and acting.\nMark each one: the agent does it, the agent does it after your approval, or only you do it.\nFor each action that needs approval, say whether the approval could become a standing rule.\nFor each action, write what the record of it must hold."
+  },
+  {
+    "objectID": "slides/week5.html#to-install",
+    "href": "slides/week5.html#to-install",
+    "title": "Generative AI for Finance",
+    "section": "To install",
+    "text": "To install\nSmithers\n/plugin marketplace add kerryback/kerryback-public then /plugin install smithers@kerryback-public\nNeeds Python and a Google account. The first run walks through creating a Google OAuth client and connecting Gmail and Calendar.\nOpenWorker\nDownload from openworker.com. Open the app, add a model key or point it at Ollama, and choose a working folder.\n\nThe Windows build is not yet code-signed, so SmartScreen shows a warning."
   }
 ]

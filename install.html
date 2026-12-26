@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Claude to install software · MGMT 675</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#129302;</text></svg>">
+<style>
+/* A static resource, copied to docs/ by the resources list in _quarto.yml.
+   It carries its own styling: the palette and type of index.html.
+
+   To change a version, edit it in three places on this page: the table under
+   "What gets installed", the prompt, and the table under "The result". Then
+   edit the table on the slide "Use Claude to install software" in
+   slides/1_intro.qmd, and the date in the footer. */
+:root {
+  --navy:  #00205B;
+  --gold:  #b8912f;
+  --ink:   #1a1a1a;
+  --gray:  #444444;
+  --mut:   #6b6b6b;
+  --line:  #e4e4e4;
+  --bg:    #ffffff;
+  --panel: #f5f6f8;
+  --btn-ink: #ffffff;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans:  "Helvetica Neue", Arial, sans-serif;
+  --mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy: #8fb3ff; --gold: #d8b25a; --ink: #e8eaed; --gray: #c2c8d0;
+    --mut: #9aa3ae; --line: #2b3038; --bg: #12161c; --panel: #1a2029;
+    --btn-ink: #0d1117;
+  }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--sans); color: var(--ink); background: var(--bg);
+       -webkit-font-smoothing: antialiased; font-size: 17px; line-height: 1.55; }
+
+.sheet { max-width: 860px; margin: 0 auto; padding: 56px 32px 40px; }
+
+.eyebrow { font-size: 15px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--navy); font-weight: 700; margin-bottom: 12px; }
+.eyebrow a { color: inherit; text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; }
+.display { font-family: var(--serif); color: var(--navy); font-weight: 700;
+  line-height: 1.12; font-size: 42px; margin-bottom: 18px; }
+.lead { color: var(--gray); max-width: 720px; }
+
+.rule { height: 3px; border-radius: 2px; margin: 26px 0 8px;
+  background: linear-gradient(90deg, var(--navy) 0 62%, var(--gold) 62% 100%); }
+
+h2 { font-family: var(--serif); color: var(--navy); font-size: 25px;
+  line-height: 1.25; margin: 34px 0 12px; }
+p { color: var(--gray); margin: 0 0 12px; }
+ol, ul { color: var(--gray); margin: 0 0 12px 24px; }
+li { margin: 5px 0; padding-left: 4px; }
+code { font-family: var(--mono); font-size: 0.9em; background: var(--panel);
+  padding: 1px 5px; border-radius: 4px; }
+b { color: var(--ink); }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 14px; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px;
+  border-bottom: 1px solid var(--line); color: var(--gray); }
+th { color: var(--navy); font-size: 13px; letter-spacing: 1.5px;
+  text-transform: uppercase; border-bottom: 2px solid var(--navy); }
+td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+td.ver { white-space: nowrap; font-family: var(--mono); font-size: 0.9em; }
+.mono { font-family: var(--mono); font-size: 0.9em; }
+
+.prompt { position: relative; background: var(--panel); border: 1px solid var(--line);
+  border-left: 4px solid var(--gold); border-radius: 6px; margin: 8px 0 14px; }
+.prompt pre { font-family: var(--mono); font-size: 14.5px; line-height: 1.5;
+  color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere;
+  padding: 54px 20px 20px; }
+.copy { position: absolute; top: 12px; right: 12px; font: inherit; font-size: 14px;
+  font-weight: 700; letter-spacing: 0.5px; color: var(--btn-ink); background: var(--navy);
+  border: 0; border-radius: 6px; padding: 7px 16px; cursor: pointer; }
+.copy:hover { opacity: 0.88; }
+.copy:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.callout { border: 1px solid var(--line); border-left: 4px solid var(--navy);
+  border-radius: 6px; padding: 12px 16px; margin: 8px 0 14px; }
+.callout p:last-child { margin-bottom: 0; }
+
+.sheet-foot { margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px; font-size: 15px; color: var(--mut); }
+.sheet-foot a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.sheet-foot a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .sheet { padding: 40px 20px 32px; }
+  .display { font-size: 31px; }
+  .eyebrow { font-size: 13px; letter-spacing: 3px; }
+  td:first-child { white-space: normal; }
+}
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="eyebrow"><a href="index.html">MGMT 675</a> &nbsp;&middot;&nbsp; Spring 2027</div>
+    <h1 class="display">Use Claude to install software</h1>
+    <p class="lead">Claude in Code mode can install programs on your computer. Paste the prompt on this page into a Local session, and Claude downloads and installs each program. The prompt names a version for each program, so that everyone in the class has the same software.</p>
+
+    <div class="rule"></div>
+
+    <h2>What gets installed</h2>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Program</th><th>Version</th><th>What it is for</th></tr>
+      <tr><td>Python</td><td class="ver">3.15.3</td><td>Runs the code that Claude writes for data analysis</td></tr>
+      <tr><td>Python libraries</td><td>Newest</td><td>19 libraries for data analysis, charts, Office files and AI services. The prompt lists them.</td></tr>
+      <tr><td>Node.js</td><td class="ver">26.15.1</td><td>Runs JavaScript tools. Claude uses it to create Word and PowerPoint files and to browse the web.</td></tr>
+      <tr><td>Git</td><td>Windows: <span class="mono">2.56.1</span> (build 2)<br>Mac: the version from Apple</td><td>Keeps a history of the changes to your files</td></tr>
+      <tr><td>GitHub CLI (<code>gh</code>)</td><td class="ver">2.108.0</td><td>Lets Claude work with GitHub from the command line</td></tr>
+      <tr><td>LibreOffice</td><td class="ver">26.8.4</td><td>Converts Word and PowerPoint files to PDF and makes images of their pages. Claude's document skills use it.</td></tr>
+    </table>
+    </div>
+    <p>The downloads total about 500 MB, plus the Python libraries. On a Mac, Apple's Command Line Tools are an additional large download.</p>
+
+    <h2>Steps</h2>
+    <ol>
+      <li>Open Claude Desktop and click <b>Code</b> at the top of the window.</li>
+      <li>In the row under the prompt box, check that the session is <b>Local</b>. A Local session runs on your computer. A Cloud session cannot install software on it.</li>
+      <li>Pick a project folder. Any folder works. A new, empty folder named <code>setup</code> is a good choice.</li>
+      <li>Click <b>Copy</b> on the prompt below. Paste the prompt into the prompt box and press Enter.</li>
+      <li>Claude first shows what is already on your computer. Then it installs the programs. In Manual mode, it asks for permission before each command. Read each request and approve it.</li>
+      <li>Answer Claude's questions. If it finds a different version of a program, it asks you before it replaces that version.</li>
+      <li>Wait for the final table. It lists each program with the version wanted and the version installed.</li>
+      <li>Quit Claude Desktop and open it again. New sessions can then find the new programs.</li>
+    </ol>
+
+    <div class="callout">
+      <p><b>Your password.</b> On a Mac, some installers need administrator rights. macOS then shows its own password dialog. Type your password there. On Windows, you may see a User Account Control prompt. Click Yes.</p>
+      <p>Do not type your password into the chat with Claude. If Claude asks for it in the chat, tell it to use the system dialog.</p>
+    </div>
+    <div class="callout">
+      <p><b>On a Mac.</b> A dialog asks to install the Command Line Developer Tools. Click <b>Install</b> and wait for it to finish. Git is part of these tools.</p>
+    </div>
+
+    <h2>The prompt</h2>
+    <div class="prompt">
+      <button class="copy" id="copy" type="button">Copy</button>
+<pre id="prompt-text">Install the software below on this computer. Use exactly these versions.
+
+1. Python 3.15.3, from python.org
+2. Node.js 26.15.1, from nodejs.org
+3. Git
+   - On Windows: Git for Windows 2.56.1 (build 2), from github.com/git-for-windows/git/releases
+   - On a Mac: Apple's Command Line Tools (xcode-select --install). Apple sets the Git version.
+4. GitHub CLI (gh) 2.108.0, from github.com/cli/cli/releases
+5. LibreOffice 26.8.4, from download.documentfoundation.org
+
+After Python is installed, use pip to install the newest version of each of these libraries into Python 3.15.3:
+
+numpy pandas matplotlib scipy jupyter scikit-learn seaborn statsmodels sympy openpyxl python-pptx python-docx plotly fastapi uvicorn anthropic openai claude-agent-sdk python-dotenv
+
+Rules:
+- Before you install anything, check what is already on this computer. Show me a table with three columns: program, version found, version wanted.
+- Skip a program that is already at the wanted version.
+- If another version of Python is installed, keep it. Install 3.15.3 next to it, and make 3.15.3 the Python that runs by default.
+- If another version of one of the other programs is installed, tell me and ask me before you replace it.
+- Download each installer from the official source named above. Do not use Homebrew, winget, Chocolatey, Scoop or conda.
+- Choose the installer that matches this computer's processor: Apple Silicon or Intel on a Mac, x64 or ARM64 on Windows.
+- On Windows, install for my user account only where the program allows it, so that no administrator rights are needed.
+- When a step needs administrator rights, make the operating system show its own password or permission dialog. Never ask me to type my password in this chat.
+- Make sure that each of these commands runs by name from a new shell: python3 and pip3 on a Mac, python and pip on Windows, and on both: node, npm, npx, git, gh, jupyter and soffice (LibreOffice). If a command is not found, add its folder to my PATH. The LibreOffice installer does not put soffice on the PATH, so expect to add its folder.
+- Change the PATH for my user account only. On Windows, edit the user PATH with [Environment]::SetEnvironmentVariable in PowerShell. Do not use setx, because it can cut a long PATH short. On a Mac, add a line to the profile file of my default shell, and leave the lines that are already there unchanged.
+- Put the LibreOffice folder at the end of the PATH. On Windows it holds its own python.exe, which must not run in place of Python 3.15.3.
+- If a step fails, go on to the next program. Report every failure at the end.
+
+When you finish, open a new shell and run each command by name, not by its full path, to get its version. Check that Python 3.15.3 can import each library. Then show me a final table with three columns: program, version wanted, version installed. List any library that did not install, and any command that is not found by name.</pre>
+    </div>
+
+    <h2>The result</h2>
+    <p>Claude's final table should match this one. You can also run a command yourself: open the Terminal pane in the Code tab, or ask Claude to run it.</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Program</th><th>Command</th><th>What it prints</th></tr>
+      <tr><td>Python</td><td><code>python3 --version</code> on a Mac<br><code>python --version</code> on Windows</td><td class="ver">Python 3.15.3</td></tr>
+      <tr><td>Node.js</td><td><code>node --version</code></td><td class="ver">v26.15.1</td></tr>
+      <tr><td>Git</td><td><code>git --version</code></td><td>Windows: <code>git version 2.56.1.windows.2</code><br>Mac: a version with <code>Apple Git</code> in it</td></tr>
+      <tr><td>GitHub CLI</td><td><code>gh --version</code></td><td class="ver">gh version 2.108.0</td></tr>
+      <tr><td>LibreOffice</td><td>Open LibreOffice, then open About LibreOffice</td><td>A version that starts with <code>26.8.4</code></td></tr>
+    </table>
+    </div>
+
+    <h2>Differences between computers</h2>
+    <ul>
+      <li><b>Git on a Mac.</b> Git comes from Apple's Command Line Tools. Apple sets the version, so it can differ from the Windows version and from one Mac to the next.</li>
+      <li><b>Python libraries.</b> You get the newest version of each library on the day you install. Two students who install in different weeks can have different library versions.</li>
+      <li><b>Windows on ARM.</b> The library <code>claude-agent-sdk</code> has no ready-made build for ARM64 Windows. Its install can fail. The other programs and libraries are not affected.</li>
+    </ul>
+
+    <h2>If something goes wrong</h2>
+    <ul>
+      <li><b>A step fails.</b> Tell Claude what you see, or paste the error message. Ask it to find the cause and to try again.</li>
+      <li><b>Claude cannot find a program that it installed.</b> Quit Claude Desktop, open it again, and start a new session. If Claude still cannot find the program, ask it to check that the program's folder is on your PATH. The PATH is the list of folders where your computer looks for programs.</li>
+      <li><b>The Local choice is not available.</b> An organization can turn Local sessions off. Email me at the address below.</li>
+    </ul>
+
+    <div class="sheet-foot">
+      <span>MGMT 675 &nbsp;&middot;&nbsp; Versions checked 25 December 2026</span>
+      <a href="mailto:kerry.e.back@rice.edu">kerry.e.back@rice.edu</a>
+    </div>
+  </div>
+
+<script>
+// Copy the prompt as plain text. The button reports the result in its label.
+(function () {
+  var btn = document.getElementById('copy');
+  var text = document.getElementById('prompt-text');
+  function done(label) {
+    btn.textContent = label;
+    setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+  }
+  function fallback() {
+    var range = document.createRange();
+    range.selectNodeContents(text);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try { done(document.execCommand('copy') ? 'Copied' : 'Press Ctrl+C or Cmd+C'); }
+    catch (e) { done('Press Ctrl+C or Cmd+C'); }
+  }
+  btn.addEventListener('click', function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text.textContent).then(function () { done('Copied'); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -52,6 +52,7 @@ body { font-family: var(--sans); color: var(--ink); background: var(--bg);
 .chip { flex: 0 0 112px; background: var(--navy); color: var(--chip-ink);
   font-size: 15px; font-weight: 700; letter-spacing: 1px; text-align: center;
   padding: 7px 0; border-radius: 6px; }
+.item-title { font-size: 18px; font-weight: 600; color: var(--navy); line-height: 1.3; margin-top: 2px; }
 .item-desc { font-size: 17px; color: var(--gray); line-height: 1.4; margin-top: 3px; }
 
 .sheet-foot { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line);
@@ -75,27 +76,16 @@ body { font-family: var(--sans); color: var(--ink); background: var(--bg);
   <div class="sheet">
     <div class="eyebrow">Rice Business &nbsp;&middot;&nbsp; Spring 2027</div>
     <h1 class="display">Agentic AI:<br>Personal and Enterprise</h1>
-    <div class="subline">led by <b>Kerry Back</b></div>
-
-    <p class="lead">
-      This course is about working with agentic AI on your own tasks and putting it to work inside an
-      organization. It opens with what a large language model actually does, how the current models differ,
-      and how to get dependable results from them on data and documents. It then turns to the machinery
-      underneath &mdash; the tools and harnesses an agent runs on, what a sandbox does and does not contain,
-      and the instructions that persist from one session to the next &mdash; and to customizing that machinery
-      with skills and plugins you write and distribute. The later weeks build and evaluate AI-enabled software,
-      ground it in your own documents through retrieval and fine-tuning, and end with the work that has to stay
-      in-house: running models on your own hardware and de-identifying data before it goes anywhere else.
-    </p>
+    <div class="subline"><b>Kerry Back</b></div>
 
     <div class="rule"></div>
 
-    <div class="item"><div class="chip">WEEK 1</div><div><div class="item-desc">How LLMs work &nbsp;&middot;&nbsp; the universe of models &nbsp;&middot;&nbsp; data analysis and docs &nbsp;&middot;&nbsp; effective use of AI</div></div></div>
-    <div class="item"><div class="chip">WEEK 2</div><div><div class="item-desc">Agent tools and harnesses &nbsp;&middot;&nbsp; sandboxed agents &nbsp;&middot;&nbsp; system prompts &nbsp;&middot;&nbsp; persistent instructions</div></div></div>
-    <div class="item"><div class="chip">WEEK 3</div><div><div class="item-desc">Creating custom skills &nbsp;&middot;&nbsp; distributing custom skills and scripts as plugins</div></div></div>
-    <div class="item"><div class="chip">WEEK 4</div><div><div class="item-desc">Creating AI-enabled software &nbsp;&middot;&nbsp; evaluating models</div></div></div>
-    <div class="item"><div class="chip">WEEK 5</div><div><div class="item-desc">Retrieval-augmented generation &nbsp;&middot;&nbsp; fine-tuning small models</div></div></div>
-    <div class="item"><div class="chip">WEEK 6</div><div><div class="item-desc">Running models locally &nbsp;&middot;&nbsp; de-identifying tables and text</div></div></div>
+    <div class="item"><div class="chip">WEEK 1</div><div><div class="item-title">AI fundamentals</div><div class="item-desc">Agents &nbsp;&middot;&nbsp; sandboxing &nbsp;&middot;&nbsp; MCP connectors &nbsp;&middot;&nbsp; system prompts &nbsp;&middot;&nbsp; skills &nbsp;&middot;&nbsp; plugins</div></div></div>
+    <div class="item"><div class="chip">WEEK 2</div><div><div class="item-title">AI reliability</div><div class="item-desc">How LLMs work &nbsp;&middot;&nbsp; why they are good at coding and fail at judgment &nbsp;&middot;&nbsp; effective prompting &nbsp;&middot;&nbsp; verifying AI output</div></div></div>
+    <div class="item"><div class="chip">WEEK 3</div><div><div class="item-title">AI outputs</div><div class="item-desc">Office docs &nbsp;&middot;&nbsp; HTML and Markdown &nbsp;&middot;&nbsp; vibe coding software to automate workflows</div></div></div>
+    <div class="item"><div class="chip">WEEK 4</div><div><div class="item-title">Customizing AI</div><div class="item-desc">AI skills to customize generic agents &nbsp;&middot;&nbsp; creating custom agents &nbsp;&middot;&nbsp; AI wrapper businesses &nbsp;&middot;&nbsp; AI security issues</div></div></div>
+    <div class="item"><div class="chip">WEEK 5</div><div><div class="item-title">Applications and sharing</div><div class="item-desc">Personal assistants &nbsp;&middot;&nbsp; data retrieval and analysis &nbsp;&middot;&nbsp; deploying software &nbsp;&middot;&nbsp; sharing plugins in a marketplace</div></div></div>
+    <div class="item"><div class="chip">WEEK 6</div><div><div class="item-title">Additional topics</div><div class="item-desc">Open-weight models &nbsp;&middot;&nbsp; running models locally &nbsp;&middot;&nbsp; retrieval-augmented generation &nbsp;&middot;&nbsp; adding voice to your agent</div></div></div>
 
     <div class="sheet-foot">
       <span class="note">MGMT 675 &nbsp;&middot;&nbsp; Jones Graduate School of Business, Rice University</span>

@@ -11,6 +11,7 @@ project:
   resources:
     - CNAME
     - index.html
+    - install.html
     - .nojekyll
     - pdfs/*.pdf
     - files/*.xlsx

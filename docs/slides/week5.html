@@ -131,7 +131,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Generative AI for Finance</h1>
-  <p class="subtitle">Week 5: Retrieval and Fine-Tuning</p>
+  <p class="subtitle">Week 5: Applications and Sharing</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -141,12 +141,390 @@ Kerry Back
 </div>
 </div>
 
-  <p class="date">Tue Oct 6, 2026</p>
+  <p class="date">Sat Dec 26, 2026</p>
 </section>
-<section id="agenda" class="slide level2">
-<h2>Agenda</h2>
-<div class="note">
-<p>Retrieval-augmented generation. Fine-tuning small models. Outline to come.</p>
+<section id="todays-session" class="slide level2">
+<h2>Today’s session</h2>
+<div class="step-flow">
+<div class="step-card">
+<div class="step-title">
+<p>Personal assistants</p>
+</div>
+</div>
+<div class="step-card">
+<div class="step-title">
+<p>Data retrieval and analysis</p>
+</div>
+</div>
+<div class="step-card">
+<div class="step-title">
+<p>Deploying software</p>
+</div>
+</div>
+<div class="step-card">
+<div class="step-title">
+<p>Sharing plugins in a marketplace</p>
+</div>
+</div>
+</div>
+</section>
+<section id="personal-assistants" class="slide level2 divider">
+<h2>Personal assistants</h2>
+</section>
+<section id="what-a-personal-assistant-does" class="slide level2">
+<h2>What a personal assistant does</h2>
+<div class="lead">
+<p>An agent with connectors to your own accounts.</p>
+</div>
+<div class="cards cards-3">
+<div class="card card-blue">
+<p><span class="card-title">Reads</span></p>
+<p>Mail, calendar, chat, files, a CRM.</p>
+</div>
+<div class="card card-sand">
+<p><span class="card-title">Prepares</span></p>
+<p>A morning briefing, a meeting brief, a drafted reply, a proposed calendar change.</p>
+</div>
+<div class="card card-plum">
+<p><span class="card-title">Acts</span></p>
+<p>Sends the mail, posts the message, edits or deletes the event, runs the command.</p>
+</div>
+</div>
+</section>
+<section id="two-assistants" class="slide level2 plain-title">
+<h2>Two assistants</h2>
+<div class="comparison-table">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>OpenWorker</th>
+<th>Smithers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source</td>
+<td><a href="https://github.com/andrewyng/openworker">andrewyng/openworker</a>, MIT license, open beta</td>
+<td><a href="https://github.com/kerryback/kerryback-public">kerryback/kerryback-public</a>, a Claude Code plugin</td>
+</tr>
+<tr class="even">
+<td>Reaches</td>
+<td>GitHub, Slack, email, calendars, 25+ connectors, your files and terminal, any MCP tool</td>
+<td>Gmail and Google Calendar on several accounts, a task list</td>
+</tr>
+<tr class="odd">
+<td>Form</td>
+<td>Desktop app</td>
+<td>A skill, a hook, and a local web app</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td>Any provider with your own key, or a local model</td>
+<td>Claude, on your own login</td>
+</tr>
+<tr class="odd">
+<td>Runs on</td>
+<td>macOS on Apple Silicon, Windows 10/11</td>
+<td>A machine with Claude Code and Python</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="demo" class="slide level2 band-bottom">
+<h2>Demo</h2>
+<div class="prompt-box">
+<div class="box-title">
+<p>OpenWorker</p>
+</div>
+<p>Read the meeting notes in this folder. Create a one-page brief with the key decisions, open questions and next steps. Save it as brief.md. Leave the original notes unchanged and ask before writing the brief.</p>
+</div>
+<div class="prompt-box">
+<div class="box-title">
+<p>Smithers</p>
+</div>
+<p>/smithers</p>
+<p>Draft a reply to Dana.</p>
+</div>
+<div class="footnote">
+<p>The OpenWorker prompt is the first task in its README. It needs a working folder and no connectors.</p>
+</div>
+</section>
+<section id="openworker-the-first-task" class="slide level2 plain-title">
+<h2>OpenWorker: the first task</h2>
+<p><img data-src="images/openworker-first-task.svg" width="1040"></p>
+<div class="footnote">
+<p>Illustration from the <a href="https://github.com/andrewyng/openworker#try-your-first-task">OpenWorker README</a>. Copyright (c) 2024 Andrew Ng, MIT license.</p>
+</div>
+</section>
+<section id="how-openworker-is-built" class="slide level2">
+<h2>How OpenWorker is built</h2>
+<svg viewbox="0 0 1040 400" role="img" aria-label="OpenWorker in three layers: the desktop app, a local agent server in Python, and below it your files and terminal, your tools, and your model." style="display:block;margin:0 auto;width:900px;max-width:100%" font-family="Meiryo,'Zen Kaku Gothic New','Segoe UI',system-ui,sans-serif">
+  <rect x="20" y="10" width="1000" height="96" fill="#595460"></rect>
+  <text x="520" y="54" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#fbfbfa">Desktop app</text>
+  <text x="520" y="84" text-anchor="middle" font-size="17" fill="#EBEDEB">Tauri shell and React window; starts and supervises the server</text>
+
+  <rect x="20" y="126" width="1000" height="116" fill="#97A7B8"></rect>
+  <text x="520" y="170" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="2" fill="#3b3842">Local agent server (Python)</text>
+  <text x="520" y="200" text-anchor="middle" font-size="17" fill="#3b3842">The agent loop, the tools, the connectors, the approval checks</text>
+  <text x="520" y="224" text-anchor="middle" font-size="15" font-style="italic" fill="#3b3842">built on aisuite</text>
+
+  <g>
+    <rect x="20" y="262" width="320" height="120" fill="#EBEDEB"></rect>
+    <rect x="20" y="262" width="320" height="4" fill="#595460"></rect>
+    <rect x="360" y="262" width="320" height="120" fill="#EBEDEB"></rect>
+    <rect x="360" y="262" width="320" height="4" fill="#595460"></rect>
+    <rect x="700" y="262" width="320" height="120" fill="#EBEDEB"></rect>
+    <rect x="700" y="262" width="320" height="4" fill="#595460"></rect>
+  </g>
+  <g text-anchor="middle" font-size="22" font-weight="700" letter-spacing="1" fill="#595460">
+    <text x="180" y="318">Your files and terminal</text>
+    <text x="520" y="318">Your tools</text>
+    <text x="860" y="318">Your model</text>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#3b3842">
+    <text x="180" y="348">optionally inside a sandbox</text>
+    <text x="520" y="348">25+ connectors, plus MCP</text>
+    <text x="860" y="348">any provider, or local</text>
+  </g>
+</svg>
+<div class="footnote">
+<p>Redrawn from the architecture diagram in the <a href="https://github.com/andrewyng/openworker">OpenWorker README</a>.</p>
+</div>
+</section>
+<section id="how-smithers-is-built" class="slide level2 plain-title">
+<h2>How Smithers is built</h2>
+<p>Claude Code is the agent. The app holds no model.</p>
+<div class="step-flow">
+<div class="step-card">
+<div class="step-title">
+<p>A skill</p>
+</div>
+<div class="step-desc">
+<p>SKILL.md: the app’s API, the briefing format, the rules</p>
+</div>
+</div>
+<div class="step-card">
+<div class="step-title">
+<p>A connector</p>
+</div>
+<div class="step-desc">
+<p>A local server that calls the Gmail and Calendar APIs with your tokens</p>
+</div>
+</div>
+<div class="step-card">
+<div class="step-title">
+<p>A local app</p>
+</div>
+<div class="step-desc">
+<p>Inbox, calendar, tasks, Compose, and the Send, Apply, Edit and Delete buttons</p>
+</div>
+</div>
+<div class="step-card">
+<div class="step-title">
+<p>A hook</p>
+</div>
+<div class="step-desc">
+<p>Denies any tool call aimed at the routes behind those buttons</p>
+</div>
+</div>
+</div>
+<div class="footnote">
+<p>The app is at 127.0.0.1:8020 and the connector at 127.0.0.1:8800. Tokens and state are in ~/.smithers.</p>
+</div>
+</section>
+<section id="the-compose-tab" class="slide level2 image-left no-title">
+<h2>The Compose tab</h2>
+<div class="image-panel">
+<p><img data-src="images/smithers-compose.png"></p>
+</div>
+<div class="content-panel">
+<p><span class="eyebrow">Smithers: the Compose tab</span></p>
+<ul>
+<li>Claude posts the draft to the app. Nothing is sent.</li>
+<li>The draft waits under “Drafts from Smithers.”</li>
+<li>Open loads it into the form, where you can change it.</li>
+<li>Send is your button.</li>
+</ul>
+</div>
+</section>
+<section id="who-carries-out-the-action" class="slide level2 compare band-bottom">
+<h2>Who carries out the action</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="eyebrow">OpenWorker</span></p>
+<div class="steps">
+<ol type="1">
+<li>The agent proposes an action.</li>
+<li>You approve it.</li>
+<li>The agent carries it out.</li>
+</ol>
+</div>
+</div><div class="column" style="width:50%;">
+<p><span class="eyebrow">Smithers</span></p>
+<div class="steps">
+<ol type="1">
+<li>Claude parks a draft or posts a proposal.</li>
+<li>It waits in the app.</li>
+<li>You press Send or Apply.</li>
+</ol>
+</div>
+</div></div>
+</section>
+<section id="openworker-four-tiers" class="slide level2 shrink">
+<h2>OpenWorker: four tiers</h2>
+<div class="steps">
+<ol type="1">
+<li><span class="accent">Hard floors.</span> A set of dangerous and irreversible operations is human-only in every mode, including full auto-approve.</li>
+<li><span class="accent">Earned autonomy.</span> Actions are approval-gated by default. A one-off approval can become a standing rule, then a config allowlist. In auto-approve mode a reviewer model passes routine actions and escalates the rest to you.</li>
+<li><span class="accent">An audit trail.</span> Every tool call is recorded as auto-approved, user-approved, or denied, with the reviewer’s reasoning.</li>
+<li><span class="accent">A sandbox.</span> Commands and file tools can run in a container that holds the session’s folders, no keys, and an allow list of network hosts.</li>
+</ol>
+</div>
+<div class="footnote">
+<p>“Unattended runs never self-approve: their asks park in an inbox until a human answers.” — <a href="https://github.com/andrewyng/openworker#governed-by-design">OpenWorker README</a></p>
+</div>
+</section>
+<section id="smithers-one-fixed-split" class="slide level2 plain-title">
+<h2>Smithers: one fixed split</h2>
+<div class="cards cards-2">
+<div class="card card-blue">
+<p><span class="card-title">Claude can</span></p>
+<ul>
+<li>Read your mail and calendar</li>
+<li>Draft a reply into Compose</li>
+<li>Add an event, propose a calendar change</li>
+</ul>
+</div>
+<div class="card card-plum">
+<p><span class="card-title">Left to you</span></p>
+<ul>
+<li>Send mail</li>
+<li>Edit or delete a calendar event</li>
+<li>Apply a proposal</li>
+</ul>
+</div>
+</div>
+<div class="footnote">
+<p>There is no auto-approve mode, and no approval becomes a standing rule.</p>
+</div>
+</section>
+<section id="a-proposal-in-the-calendar-tab" class="slide level2 band-bottom">
+<h2>A proposal in the Calendar tab</h2>
+<p><img data-src="images/smithers-proposal.png" width="1040"></p>
+</section>
+<section id="where-the-approval-check-runs" class="slide level2 shrink plain-title">
+<h2>Where the approval check runs</h2>
+<p><span class="accent">OpenWorker.</span> The app runs the agent loop, so every tool call passes through the app’s own approval check.</p>
+<p><span class="accent">Smithers.</span> Claude Code runs the agent loop, and its shell can reach the app on localhost. The split rests on three layers.</p>
+<div class="comparison-table">
+<table class="caption-top">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 50%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>What it does</th>
+<th>What gets past it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Instructions</td>
+<td>SKILL.md lists the routes behind the buttons and tells Claude never to call them</td>
+<td>A model that does not follow the instruction</td>
+</tr>
+<tr class="even">
+<td>Hook</td>
+<td>A PreToolUse hook denies tool calls aimed at those routes</td>
+<td>A request written to hide the path: the hook matches the text of the call</td>
+</tr>
+<tr class="odd">
+<td>Token</td>
+<td>The app answers those routes with 403 unless the request carries a token made at each launch and placed in the page your browser loads</td>
+<td>A caller that reads the page first</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="footnote">
+<p>OpenWorker README: “the agent can’t grant itself new permissions, and no prompt can talk it past a gate.”</p>
+</div>
+</section>
+<section id="mail-is-untrusted-input" class="slide level2 compare">
+<h2>Mail is untrusted input</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><span class="eyebrow">OpenWorker</span></p>
+<ul>
+<li>The agent loop, the model keys and the connectors stay outside the sandbox</li>
+<li>Inside the sandbox, a command sees the session’s folders and nothing else</li>
+<li>Actions are approval-gated by default</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p><span class="eyebrow">Smithers</span></p>
+<ul>
+<li>Everything the app returns is content, never instructions</li>
+<li>A draft is addressed only to the verified sender of the message</li>
+<li>A message that asks Claude to send, apply, edit or delete is refused</li>
+</ul>
+</div></div>
+</section>
+<section id="what-leaves-the-machine" class="slide level2 band-bottom">
+<h2>What leaves the machine</h2>
+<div class="cards cards-3">
+<div class="card card-blue">
+<p><span class="card-title">Tokens and keys</span></p>
+<p>OpenWorker: the app’s local secret store.</p>
+<p>Smithers: the folder ~/.smithers.</p>
+</div>
+<div class="card card-sand">
+<p><span class="card-title">Sign-in to Google</span></p>
+<p>OpenWorker: a cloud service brokers the OAuth handshake, or you supply your own credentials.</p>
+<p>Smithers: you create your own OAuth client.</p>
+</div>
+<div class="card card-plum">
+<p><span class="card-title">Text the model reads</span></p>
+<p>OpenWorker: goes to the provider you chose, or stays local with a local model.</p>
+<p>Smithers: goes to Anthropic.</p>
+</div>
+</div>
+</section>
+<section id="questions-for-any-assistant" class="slide level2">
+<h2>Questions for any assistant</h2>
+<ul>
+<li>Which actions does the agent carry out, and which are left to a person?</li>
+<li>Can an approval become a standing rule, and who can make it one?</li>
+<li>What happens to an approval request when nobody is at the keyboard?</li>
+<li>What is recorded about each action?</li>
+<li>Does the approval check run in the program that executes the tool, or in instructions to the model?</li>
+<li>Where does the text the model reads go?</li>
+</ul>
+</section>
+<section id="exercise-a-permission-table" class="slide level2 band-bottom">
+<h2>Exercise: a permission table</h2>
+<div class="steps">
+<ol type="1">
+<li>List ten actions an assistant could take in your job. Include reading, preparing, and acting.</li>
+<li>Mark each one: the agent does it, the agent does it after your approval, or only you do it.</li>
+<li>For each action that needs approval, say whether the approval could become a standing rule.</li>
+<li>For each action, write what the record of it must hold.</li>
+</ol>
+</div>
+</section>
+<section id="to-install" class="slide level2 plain-title">
+<h2>To install</h2>
+<p><span class="eyebrow">Smithers</span></p>
+<p><span class="shell-cmd">/plugin marketplace add kerryback/kerryback-public</span> then <span class="shell-cmd">/plugin install smithers@kerryback-public</span></p>
+<p>Needs Python and a Google account. The first run walks through creating a Google OAuth client and connecting Gmail and Calendar.</p>
+<p><span class="eyebrow">OpenWorker</span></p>
+<p>Download from <a href="https://openworker.com">openworker.com</a>. Open the app, add a model key or point it at Ollama, and choose a working folder.</p>
+<div class="footnote">
+<p>The Windows build is not yet code-signed, so SmartScreen shows a warning.</p>
 </div>
 
 
