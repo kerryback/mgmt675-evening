@@ -11,8 +11,7 @@
 
    To change a version, edit it in three places on this page: the table under
    "What gets installed", the prompt, and the table under "The result". Then
-   edit the table on the slide "Use Claude to install software" in
-   slides/1_intro.qmd, and the date in the footer. */
+   edit the date in the footer. */
 :root {
   --navy:  #00205B;
   --gold:  #b8912f;
@@ -116,6 +115,8 @@ td.ver { white-space: nowrap; font-family: var(--mono); font-size: 0.9em; }
       <tr><td>Node.js</td><td class="ver">26.15.1</td><td>Runs JavaScript tools. Claude uses it to create Word and PowerPoint files and to browse the web.</td></tr>
       <tr><td>Git</td><td>Windows: <span class="mono">2.56.1</span> (build 2)<br>Mac: the version from Apple</td><td>Keeps a history of the changes to your files</td></tr>
       <tr><td>GitHub CLI (<code>gh</code>)</td><td class="ver">2.108.0</td><td>Lets Claude work with GitHub from the command line</td></tr>
+      <tr><td>Railway CLI (<code>railway</code>)</td><td class="ver">5.91.2</td><td>Lets Claude deploy apps and databases to Railway from the command line</td></tr>
+      <tr><td>DNSimple CLI (<code>dnsimple</code>)</td><td class="ver">0.11.1</td><td>Lets Claude register domain names and edit DNS records from the command line</td></tr>
       <tr><td>LibreOffice</td><td class="ver">26.8.4</td><td>Converts Word and PowerPoint files to PDF and makes images of their pages. Claude's document skills use it.</td></tr>
     </table>
     </div>
@@ -152,7 +153,9 @@ td.ver { white-space: nowrap; font-family: var(--mono); font-size: 0.9em; }
    - On Windows: Git for Windows 2.56.1 (build 2), from github.com/git-for-windows/git/releases
    - On a Mac: Apple's Command Line Tools (xcode-select --install). Apple sets the Git version.
 4. GitHub CLI (gh) 2.108.0, from github.com/cli/cli/releases
-5. LibreOffice 26.8.4, from download.documentfoundation.org
+5. Railway CLI (railway) 5.91.2, from github.com/railwayapp/cli/releases. On Windows, use the file whose name ends in pc-windows-msvc.zip.
+6. DNSimple CLI (dnsimple) 0.11.1, from github.com/dnsimple/cli/releases
+7. LibreOffice 26.8.4, from download.documentfoundation.org
 
 After Python is installed, use pip to install the newest version of each of these libraries into Python 3.15.3:
 
@@ -166,8 +169,9 @@ Rules:
 - Download each installer from the official source named above. Do not use Homebrew, winget, Chocolatey, Scoop or conda.
 - Choose the installer that matches this computer's processor: Apple Silicon or Intel on a Mac, x64 or ARM64 on Windows.
 - On Windows, install for my user account only where the program allows it, so that no administrator rights are needed.
+- The Railway CLI and the DNSimple CLI have no installer. Each download is an archive that holds one program file. Extract the program file and put it in a folder in my user account: ~/.local/bin on a Mac, and the folder bin in my user folder on Windows. Create the folder if it does not exist.
 - When a step needs administrator rights, make the operating system show its own password or permission dialog. Never ask me to type my password in this chat.
-- Make sure that each of these commands runs by name from a new shell: python3 and pip3 on a Mac, python and pip on Windows, and on both: node, npm, npx, git, gh, jupyter and soffice (LibreOffice). If a command is not found, add its folder to my PATH. The LibreOffice installer does not put soffice on the PATH, so expect to add its folder.
+- Make sure that each of these commands runs by name from a new shell: python3 and pip3 on a Mac, python and pip on Windows, and on both: node, npm, npx, git, gh, railway, dnsimple, jupyter and soffice (LibreOffice). If a command is not found, add its folder to my PATH. The LibreOffice installer does not put soffice on the PATH, so expect to add its folder.
 - Change the PATH for my user account only. On Windows, edit the user PATH with [Environment]::SetEnvironmentVariable in PowerShell. Do not use setx, because it can cut a long PATH short. On a Mac, add a line to the profile file of my default shell, and leave the lines that are already there unchanged.
 - Put the LibreOffice folder at the end of the PATH. On Windows it holds its own python.exe, which must not run in place of Python 3.15.3.
 - If a step fails, go on to the next program. Report every failure at the end.
@@ -184,6 +188,8 @@ When you finish, open a new shell and run each command by name, not by its full 
       <tr><td>Node.js</td><td><code>node --version</code></td><td class="ver">v26.15.1</td></tr>
       <tr><td>Git</td><td><code>git --version</code></td><td>Windows: <code>git version 2.56.1.windows.2</code><br>Mac: a version with <code>Apple Git</code> in it</td></tr>
       <tr><td>GitHub CLI</td><td><code>gh --version</code></td><td class="ver">gh version 2.108.0</td></tr>
+      <tr><td>Railway CLI</td><td><code>railway --version</code></td><td>A line with <code>5.91.2</code> in it</td></tr>
+      <tr><td>DNSimple CLI</td><td><code>dnsimple version</code></td><td>A line with <code>0.11.1</code> in it</td></tr>
       <tr><td>LibreOffice</td><td>Open LibreOffice, then open About LibreOffice</td><td>A version that starts with <code>26.8.4</code></td></tr>
     </table>
     </div>

@@ -256,27 +256,33 @@ The desktop app, with access to folders on your computer.
 
 ![](images/claude-desktop-home.png){height=565 fig-align="center"}
 
-## What's added in Claude Desktop {.compare .shrink}
+## What's added in Claude Desktop
 
-:::: {.columns}
-::: {.column width="50%"}
-[Project becomes Project or folder]{.label}
+::: {.cards .cards-2}
+::: {.card}
+[Project or folder]{.card-title}
 
-- The selector under the prompt box now says [Project or folder]{.accent}
-- Click it, click Add folder, and pick a folder on your computer
-- Claude reaches only the folders you add, and only while Claude Desktop is open
+Click [Project or folder]{.accent} under the prompt box and add a folder on your computer. Claude reaches only the folders you add.
 :::
 
-::: {.column width="50%"}
-[Reading and writing local files]{.label}
+::: {.card}
+[Local files]{.card-title}
 
-- Claude reads the files in the folder. You do not upload them.
-- Claude writes new files to the folder. You do not download them.
-- Claude can also change and organize the files that are there
-- By default, Claude asks before it permanently deletes a file
-- Code still runs on Anthropic's computers. Claude fetches a copy of a file when a task needs it.
+Claude reads the files in the folder and writes new files to it. You do not upload or download them.
 :::
-::::
+
+::: {.card}
+[Built-in browser]{.card-title}
+
+Claude opens sites, reads pages, clicks and fills in forms.
+:::
+
+::: {.card}
+[Computer use]{.card-title}
+
+Claude takes screenshots of your screen, and clicks and types in your apps.
+:::
+:::
 
 ::: {.note}
 Chats, projects, artifacts, skills and connectors are synced with claude.ai.
@@ -448,4 +454,60 @@ In Code mode in Claude Desktop, ask Claude to install MDHero (a free open-source
 [Another approach]{.box-title}
 
 AI reads images of the screen and controls the mouse and keyboard to run GUIs (for example, OpenAI's Skydive). This is extremely inefficient.
+:::
+
+# Software and Accounts
+
+The programs and the accounts for this course.
+
+## Use Claude to install software
+
+- Power users use Claude Code: in Claude Desktop, in the CLI, or in VS Code.
+- It lets Claude use the command line on your computer. We use that in this course.
+- To get maximum use of Claude Code, we need to install software.
+
+::: {.steps}
+1. Open [mgmt67502.kerryback.com/install.html](../install.html){target="_blank"}
+2. Copy the prompt
+3. Paste it into a [Local]{.accent} session in the Code tab
+4. When Claude finishes, quit Claude Desktop and open it again
+:::
+
+## Some useful services {.shrink}
+
+::: {.cards .cards-3}
+::: {.card}
+[GitHub]{.card-title}
+
+Stores code and files in repositories, with the history of every change. [github.com](https://github.com)
+:::
+
+::: {.card}
+[Railway]{.card-title}
+
+Hosts apps and databases. The Free plan includes $5 of usage credits a month, which is enough for this course. [railway.com](https://railway.com)
+:::
+
+::: {.card}
+[OpenRouter]{.card-title}
+
+One API and one key for hundreds of AI models from many companies. [openrouter.ai](https://openrouter.ai)
+:::
+
+::: {.card}
+[Ollama]{.card-title}
+
+Runs open-weight AI models on your computer. Larger models run in Ollama's cloud. [ollama.com](https://ollama.com)
+:::
+
+::: {.card}
+[DNSimple]{.card-title}
+
+Registers domain names and hosts their DNS records. [dnsimple.com](https://dnsimple.com)
+:::
+:::
+
+::: {.steps}
+1. Get a free account at each service.
+2. Prompt Claude: Run the login commands for the GitHub, Railway, and DNSimple CLIs.
 :::

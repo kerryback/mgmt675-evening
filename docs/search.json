@@ -571,7 +571,7 @@
     "href": "slides/1_intro.html#whats-added-in-claude-desktop",
     "title": "1. Introduction",
     "section": "What’s added in Claude Desktop",
-    "text": "What’s added in Claude Desktop\n\n\nProject becomes Project or folder\n\nThe selector under the prompt box now says Project or folder\nClick it, click Add folder, and pick a folder on your computer\nClaude reaches only the folders you add, and only while Claude Desktop is open\n\n\nReading and writing local files\n\nClaude reads the files in the folder. You do not upload them.\nClaude writes new files to the folder. You do not download them.\nClaude can also change and organize the files that are there\nBy default, Claude asks before it permanently deletes a file\nCode still runs on Anthropic’s computers. Claude fetches a copy of a file when a task needs it.\n\n\n\nChats, projects, artifacts, skills and connectors are synced with claude.ai."
+    "text": "What’s added in Claude Desktop\n\n\nProject or folder\nClick Project or folder under the prompt box and add a folder on your computer. Claude reaches only the folders you add.\n\n\nLocal files\nClaude reads the files in the folder and writes new files to it. You do not upload or download them.\n\n\nBuilt-in browser\nClaude opens sites, reads pages, clicks and fills in forms.\n\n\nComputer use\nClaude takes screenshots of your screen, and clicks and types in your apps.\n\n\n\nChats, projects, artifacts, skills and connectors are synced with claude.ai."
   },
   {
     "objectID": "slides/1_intro.html#example-data-merging-filtering-aggregation",
@@ -635,6 +635,20 @@
     "title": "1. Introduction",
     "section": "Command line vs GUI",
     "text": "Command line vs GUI\n\n\n\n  \n  \n    C:\\&gt; copy report.txt a:\n    1 file(s) copied\n    C:\\&gt; _\n  \n\nEarly 1980s: the command line Personal computers had only a command line. You typed every command.\n\n\n\n  \n  \n  \n  \n  \n  \n  \n\n1984: the GUI Apple’s Macintosh brought the graphical user interface: point and click. Few people continued to use the command line.\n\n\n\n  \n  Copy the report to …\n  \n  \n\nNow: a prompt box AI writes and runs the commands. You do not need a GUI. You need only a prompt box.\n\n\n\nAnother approach\nAI reads images of the screen and controls the mouse and keyboard to run GUIs (for example, OpenAI’s Skydive). This is extremely inefficient."
+  },
+  {
+    "objectID": "slides/1_intro.html#use-claude-to-install-software",
+    "href": "slides/1_intro.html#use-claude-to-install-software",
+    "title": "1. Introduction",
+    "section": "Use Claude to install software",
+    "text": "Use Claude to install software\n\nPower users use Claude Code: in Claude Desktop, in the CLI, or in VS Code.\nIt lets Claude use the command line on your computer. We use that in this course.\nTo get maximum use of Claude Code, we need to install software.\n\n\n\nOpen mgmt67502.kerryback.com/install.html\nCopy the prompt\nPaste it into a Local session in the Code tab\nWhen Claude finishes, quit Claude Desktop and open it again"
+  },
+  {
+    "objectID": "slides/1_intro.html#some-useful-services",
+    "href": "slides/1_intro.html#some-useful-services",
+    "title": "1. Introduction",
+    "section": "Some useful services",
+    "text": "Some useful services\n\n\nGitHub\nStores code and files in repositories, with the history of every change. github.com\n\n\nRailway\nHosts apps and databases. The Free plan includes $5 of usage credits a month, which is enough for this course. railway.com\n\n\nOpenRouter\nOne API and one key for hundreds of AI models from many companies. openrouter.ai\n\n\nOllama\nRuns open-weight AI models on your computer. Larger models run in Ollama’s cloud. ollama.com\n\n\nDNSimple\nRegisters domain names and hosts their DNS records. dnsimple.com\n\n\n\n\nGet a free account at each service.\nPrompt Claude: Run the login commands for the GitHub, Railway, and DNSimple CLIs."
   },
   {
     "objectID": "syllabus.html",
