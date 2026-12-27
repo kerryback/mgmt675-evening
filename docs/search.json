@@ -651,6 +651,13 @@
     "text": "Some useful services\n\n\nGitHub\nStores code and files in repositories, with the history of every change. github.com\n\n\nRailway\nHosts apps and databases. The Free plan includes $5 of usage credits a month, which is enough for this course. railway.com\n\n\nOpenRouter\nOne API and one key for hundreds of AI models from many companies. openrouter.ai\n\n\nOllama\nRuns open-weight AI models on your computer. Larger models run in Ollama’s cloud. ollama.com\n\n\nDNSimple\nRegisters domain names and hosts their DNS records. dnsimple.com\n\n\n\n\nGet a free account at each service.\nPrompt Claude: Run the login commands for the GitHub, Railway, and DNSimple CLIs."
   },
   {
+    "objectID": "slides/1_intro.html#assignment",
+    "href": "slides/1_intro.html#assignment",
+    "title": "1. Introduction",
+    "section": "Assignment",
+    "text": "Assignment\n\n\nPrompt Claude: I want to create a personal homepage using GitHub Pages.\nAfter creating the page, enter the link at mgmt67502.kerryback.com/homepage.html\n\n\n\nYour grade on this assignment is based on creating a page.\nYou will not be graded on the page content."
+  },
+  {
     "objectID": "syllabus.html",
     "href": "syllabus.html",
     "title": "Agentic AI: Personal and Enterprise",

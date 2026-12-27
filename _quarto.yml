@@ -14,6 +14,7 @@ project:
     - CNAME
     - index.html
     - install.html
+    - homepage.html
     # Printed from the rendered HTML with headless Chrome, not rendered by Quarto.
     - /syllabus.pdf
     - .nojekyll

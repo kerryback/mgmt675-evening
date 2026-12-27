@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit your homepage link · MGMT 675</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#127968;</text></svg>">
+<style>
+/* A static page with the palette and type of index.html and install.html.
+
+   GitHub Pages serves files only. It cannot save what a student types. The
+   form sends each entry to the address in ENDPOINT (in the script at the end
+   of this page). That address is a Google Apps Script web app, which adds the
+   entry as a row to a Google Sheet. While ENDPOINT is empty, the form saves
+   nothing and says so.
+
+   Never save entries in this repository. It is public. */
+:root {
+  --navy:  #00205B;
+  --gold:  #b8912f;
+  --ink:   #1a1a1a;
+  --gray:  #444444;
+  --mut:   #6b6b6b;
+  --line:  #e4e4e4;
+  --bg:    #ffffff;
+  --panel: #f5f6f8;
+  --btn-ink: #ffffff;
+  --ok:    #1d6b3a;
+  --bad:   #a4262c;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans:  "Helvetica Neue", Arial, sans-serif;
+  --mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --navy: #8fb3ff; --gold: #d8b25a; --ink: #e8eaed; --gray: #c2c8d0;
+    --mut: #9aa3ae; --line: #2b3038; --bg: #12161c; --panel: #1a2029;
+    --btn-ink: #0d1117; --ok: #7fd49b; --bad: #ff9a9a;
+  }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--sans); color: var(--ink); background: var(--bg);
+       -webkit-font-smoothing: antialiased; font-size: 17px; line-height: 1.55; }
+
+.sheet { max-width: 860px; margin: 0 auto; padding: 56px 32px 40px; }
+
+.eyebrow { font-size: 15px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--navy); font-weight: 700; margin-bottom: 12px; }
+.eyebrow a { color: inherit; text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; }
+.display { font-family: var(--serif); color: var(--navy); font-weight: 700;
+  line-height: 1.12; font-size: 42px; margin-bottom: 18px; }
+.lead { color: var(--gray); max-width: 720px; }
+
+.rule { height: 3px; border-radius: 2px; margin: 26px 0 8px;
+  background: linear-gradient(90deg, var(--navy) 0 62%, var(--gold) 62% 100%); }
+
+h2 { font-family: var(--serif); color: var(--navy); font-size: 25px;
+  line-height: 1.25; margin: 34px 0 12px; }
+p { color: var(--gray); margin: 0 0 12px; }
+ol, ul { color: var(--gray); margin: 0 0 12px 24px; }
+li { margin: 5px 0; padding-left: 4px; }
+code { font-family: var(--mono); font-size: 0.9em; background: var(--panel);
+  padding: 1px 5px; border-radius: 4px; }
+
+form { background: var(--panel); border: 1px solid var(--line);
+  border-left: 4px solid var(--gold); border-radius: 6px;
+  padding: 22px 22px 24px; margin: 20px 0 14px; max-width: 720px; }
+.field { margin-bottom: 18px; }
+label { display: block; color: var(--navy); font-size: 13px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+input { width: 100%; font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--mut); border-radius: 6px; padding: 10px 12px; }
+input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px;
+  border-color: var(--navy); }
+input[aria-invalid="true"] { border-color: var(--bad); }
+.hint { font-size: 15px; color: var(--mut); margin: 6px 0 0; }
+.error { font-size: 15px; color: var(--bad); margin: 6px 0 0; }
+.error:empty { display: none; }
+
+.submit { font: inherit; font-size: 16px; font-weight: 700; letter-spacing: 0.5px;
+  color: var(--btn-ink); background: var(--navy); border: 0; border-radius: 6px;
+  padding: 10px 24px; cursor: pointer; }
+.submit:hover { opacity: 0.88; }
+.submit:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.submit:disabled { opacity: 0.55; cursor: default; }
+
+.status { border: 1px solid var(--line); border-left: 4px solid var(--navy);
+  border-radius: 6px; padding: 12px 16px; margin: 8px 0 14px; max-width: 720px;
+  color: var(--gray); overflow-wrap: anywhere; }
+.status:empty { display: none; }
+.status.ok  { border-left-color: var(--ok); }
+.status.bad { border-left-color: var(--bad); }
+
+.sheet-foot { margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px; font-size: 15px; color: var(--mut); }
+.sheet-foot a { color: var(--navy); font-weight: 700; text-decoration: none; }
+.sheet-foot a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .sheet { padding: 40px 20px 32px; }
+  .display { font-size: 31px; }
+  .eyebrow { font-size: 13px; letter-spacing: 3px; }
+  form { padding: 18px 16px 20px; }
+}
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="eyebrow"><a href="index.html">MGMT 675</a> &nbsp;&middot;&nbsp; Spring 2027</div>
+    <h1 class="display">Submit your homepage link</h1>
+    <p class="lead">Enter your name and the address of the homepage that you created with GitHub Pages. Your grade on this assignment is based on creating a page. You will not be graded on the page content.</p>
+
+    <div class="rule"></div>
+
+    <form id="entry" novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required
+               aria-describedby="name-hint name-error">
+        <p class="hint" id="name-hint">First name and last name, as they appear on the class roster.</p>
+        <p class="error" id="name-error"></p>
+      </div>
+      <div class="field">
+        <label for="link">Link to your homepage</label>
+        <input id="link" name="link" type="url" inputmode="url" autocomplete="off"
+               autocapitalize="none" spellcheck="false" required
+               placeholder="https://username.github.io"
+               aria-describedby="link-hint link-error">
+        <p class="hint" id="link-hint">Open your homepage in a browser. Copy the address from the address bar and paste it here.</p>
+        <p class="error" id="link-error"></p>
+      </div>
+      <button class="submit" id="send" type="submit">Submit</button>
+    </form>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <h2>Before you submit</h2>
+    <ol>
+      <li>Open your homepage in a browser window where you are not signed in to GitHub. A private window works. If the page opens there, other people can see it.</li>
+      <li>Check the address. A GitHub Pages address has the form <code>https://username.github.io</code>, sometimes followed by a repository name.</li>
+      <li>To correct an entry, submit the form again.</li>
+    </ol>
+
+    <div class="sheet-foot">
+      <span>MGMT 675 &nbsp;&middot;&nbsp; Evening section</span>
+      <a href="index.html">Course home</a>
+    </div>
+  </div>
+
+<script>
+// The address of the service that saves the entries: the web app of the Apps
+// Script project "MGMT 675 homepage form", which belongs to the Google Sheet
+// "MGMT 675 homepage links". See the comment at the top of this page. While
+// this is empty, the form saves nothing.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzJLTOL5QfsNsat2YDUzLYGa1ISA_Cq4oE0rfWYZY83KVOOrSVnvTRK11LbKMkCxJpP/exec";
+const SECTION = "Evening";
+
+const form = document.getElementById("entry");
+const nameBox = document.getElementById("name");
+const linkBox = document.getElementById("link");
+const send = document.getElementById("send");
+const status = document.getElementById("status");
+
+function setError(box, text) {
+  document.getElementById(box.id + "-error").textContent = text;
+  if (text) box.setAttribute("aria-invalid", "true");
+  else box.removeAttribute("aria-invalid");
+}
+
+function say(kind, text) {
+  status.className = "status " + kind;
+  status.textContent = text;
+}
+
+// Returns the address in a standard form, or "" if it is not a web address.
+function cleanLink(text) {
+  let t = text.trim();
+  if (!t) return "";
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(t)) t = "https://" + t;
+  let u;
+  try { u = new URL(t); } catch (e) { return ""; }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return "";
+  if (!u.hostname.includes(".") || /\s/.test(text.trim())) return "";
+  return u.href;
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  say("", "");
+
+  const name = nameBox.value.trim().replace(/\s+/g, " ");
+  const link = cleanLink(linkBox.value);
+
+  setError(nameBox, name.length < 2 ? "Enter your first name and last name." : "");
+  setError(linkBox, link ? "" : "Enter the address of your homepage. It starts with https://");
+  if (name.length < 2) { nameBox.focus(); return; }
+  if (!link) { linkBox.focus(); return; }
+
+  if (!ENDPOINT) {
+    say("bad", "This form is not connected yet. Your entry was not saved.");
+    return;
+  }
+
+  send.disabled = true;
+  send.textContent = "Submitting";
+  try {
+    const reply = await fetch(ENDPOINT, {
+      method: "POST",
+      body: new URLSearchParams({ name: name, link: link, section: SECTION })
+    });
+    if (!reply.ok) throw new Error("status " + reply.status);
+    // The service answers {"ok": true} only after it has saved the entry.
+    const answer = await reply.json();
+    if (answer.ok !== true) throw new Error("not saved");
+    linkBox.value = link;
+    say("ok", "Saved. " + name + ": " + link);
+  } catch (e) {
+    say("bad", "Your entry was not saved. Check your internet connection and submit again. If it fails again, email your instructor.");
+  } finally {
+    send.disabled = false;
+    send.textContent = "Submit";
+  }
+});
+</script>
+</body>
+</html>
