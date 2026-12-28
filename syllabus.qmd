@@ -105,8 +105,8 @@ material from that week's class. You do the work yourself and submit your own re
 
 ### Slides and Other Materials
 
-Slide decks are linked in Canvas as we reach each topic. In the course menu, select
-Modules and open the Slides module.
+Slide decks and data files are linked in Canvas as we reach each topic. In the course
+menu, select Modules. Each part of the course has its own module.
 
 ### Honor Code
 
