@@ -511,13 +511,3 @@ Registers domain names and hosts their DNS records. [dnsimple.com](https://dnsim
 1. Get a free account at each service.
 2. Prompt Claude: Run the login commands for the GitHub, Railway, and DNSimple CLIs.
 :::
-
-## Assignment
-
-::: {.steps}
-1. Prompt Claude: I want to create a personal homepage using GitHub Pages.
-2. After creating the page, enter the link at [mgmt67502.kerryback.com/homepage.html](../homepage.html){target="_blank"}
-:::
-
-- Your grade on this assignment is based on creating a page.
-- You will not be graded on the page content.
